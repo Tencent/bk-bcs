@@ -160,7 +160,7 @@ const CreateDatabusBody = `{
 										}
 									]
 								},
-								"output_id": "data"
+								"output_id": "get_data"
 							},
 							{
 								"output_id": "data",
@@ -172,7 +172,7 @@ const CreateDatabusBody = `{
 								}
 							},
 							{
-								"input_id": "data",
+								"input_id": "get_data",
 								"operator": {
 									"type": "json_de"
 								},
