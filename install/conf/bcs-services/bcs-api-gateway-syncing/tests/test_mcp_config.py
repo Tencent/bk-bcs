@@ -1,18 +1,18 @@
-"""Offline validation of the gateway configuration; never calls a live gateway."""
+"""Offline validation of the legacy bcs-api-gateway configuration; never calls a live gateway."""
 
+import functools
 import re
 import unittest
-from pathlib import Path
 
-import yaml
-from django.template import Context, Engine
 from jsonschema import Draft4Validator, ValidationError
 from openapi_spec_validator import validate
 
+from helpers import ROOT, load_operations, render_definition as render_gateway_definition
 
-ROOT = Path(__file__).resolve().parents[1]
+
 GATEWAY = ROOT / "bcs-api-gateway"
-HTTP_METHODS = {"get", "post", "put", "patch", "delete", "head", "options", "trace"}
+FROZEN_RESOURCES = ROOT / "tests" / "data" / "bcs-api-gateway-frozen-resources.txt"
+render_definition = functools.partial(render_gateway_definition, GATEWAY)
 # MCP servers are split by resource domain; each may only expose resources with these tags.
 MCP_SERVER_TAGS = {
     "project": {"Project"},
@@ -21,50 +21,16 @@ MCP_SERVER_TAGS = {
 }
 
 
-class UniqueKeyLoader(yaml.SafeLoader):
-    """Do not silently discard duplicate YAML mapping keys."""
-
-    def construct_mapping(self, node, deep=False):
-        keys = [self.construct_object(key, deep=deep) for key, _ in node.value]
-        if len(keys) != len(set(keys)):
-            raise ValueError("duplicate YAML mapping key")
-        return super().construct_mapping(node, deep=deep)
-
-
-def load_yaml(text):
-    return yaml.load(text, Loader=UniqueKeyLoader)
-
-
-def render_definition(apps=(), managers=(), gateways=()):
-    template = Engine().from_string((GATEWAY / "definition.yaml").read_text())
-    return load_yaml(template.render(Context({
-        "environ": {
-            "BKAPI_RELEASE_VERSION": "test-mcp-1",
-            "BKAPI_RELEASE_COMMENT": "offline validation",
-            "BKAPI_DESCRIPTION": "BCS",
-            "BKAPI_STAGE_HOST": "http://bcs-app.svc",
-        },
-        "settings": {
-            "BK_APP_CODE": "bcs",
-            "BK_APIGW_MANAGERS": list(managers),
-            "BK_API_GRANT_PERMISSIONS_APPS": list(apps),
-            "BK_API_APPLY_PERMISSIONS_GATEWAYS": list(gateways),
-            "BK_APIGW_RESOURCE_DOCS_BASE_DIR": "/data/docs",
-        },
-    }, autoescape=False, use_l10n=False)))
-
-
 class MCPConfigTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.resources = load_yaml((GATEWAY / "resources.yaml").read_text())
-        cls.operations = [
-            (path, method, operation)
-            for path, methods in cls.resources["paths"].items()
-            for method, operation in methods.items()
-            if method in HTTP_METHODS
-        ]
+        cls.resources, cls.operations = load_operations(GATEWAY)
         cls.by_name = {operation["operationId"]: operation for _, _, operation in cls.operations}
+
+    def test_legacy_gateway_is_frozen(self):
+        # New resources go to bk-bcs; the legacy gateway may only shrink until it is removed.
+        frozen = set(FROZEN_RESOURCES.read_text().split())
+        self.assertTrue(set(self.by_name) <= frozen, sorted(set(self.by_name) - frozen))
 
     def resolve(self, value):
         if isinstance(value, dict):
@@ -232,12 +198,6 @@ class MCPConfigTests(unittest.TestCase):
         ):
             with self.subTest(invalid=invalid), self.assertRaises(ValidationError):
                 console.validate(invalid)
-
-    def test_image_enables_mcp_sync(self):
-        dockerfile = (ROOT / "Dockerfile").read_text()
-        self.assertIn("FROM hub.bktencent.com/blueking/apigw-manager:4.2.4", dockerfile)
-        self.assertIn("ENV ENABLE_SYNC_MCP_SERVERS=true", dockerfile)
-        self.assertIn("COPY bcs-api-gateway /data", dockerfile)
 
 
 if __name__ == "__main__":

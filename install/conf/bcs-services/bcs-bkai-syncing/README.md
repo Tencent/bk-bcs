@@ -6,9 +6,9 @@
 
 ## 同步前
 
-1. 在 BCS API 网关创建并发布 MCP Server，编码与 `agents/ai_bcs.yaml` 中的 `spec.mcps[].code` 一致（当前为 `bk-bcs-apigw-mcp`）。
+1. 在蓝鲸 API 网关 `bk-bcs` 创建并发布 MCP Server，编码与 `agents/ai_bcs.yaml` 中的 `spec.mcps[].code` 一致（当前为 `bk-bcs-prod-project`、`bk-bcs-prod-cluster`、`bk-bcs-prod-deploy`）。
 2. 对接入应用和目标智能体完成授权。公开 MCP 也要授权。`bcs-api-gateway-syncing` 的资源授权不能代替这一步。
-3. 核对 `selected_tools[].tool_name` 与已发布 MCP 的工具名。当前清单来自 `bcs-api-gateway/resources.yaml` 的只读 `operationId`。
+3. 核对 `selected_tools[].tool_name` 与已发布 MCP 的工具名。当前清单来自 `bk-bcs/resources.yaml` 的只读 `operationId`。
 
 ## 目录
 

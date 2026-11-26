@@ -19,6 +19,8 @@ local ngx = ngx
 local ngx_escape_uri = ngx.escape_uri
 local tab_concat = table.concat
 local plugin_name = "bcs-auth"
+-- 只能由 BCS 内部调用方设置的请求头
+local UNTRUSTED_HEADERS = {"X-Bcs-Client", "X-Project-Username"}
 
 local schema = {
     type = "object",
@@ -93,6 +95,11 @@ end
 function _M.rewrite(conf, ctx)
     local user_agent = core.request.header(ctx, "User-Agent")
     local use_login = is_from_browser(user_agent) -- 是否对接蓝鲸统一登录
+
+    -- 清理不可信任头部：外部请求不能指定内部调用方，也不能代理其他用户
+    for _, header in ipairs(UNTRUSTED_HEADERS) do
+        core.request.set_header(ctx, header, nil)
+    end
 
     local auth = authentication:new(use_login, conf.run_env)
     local jwt_token = auth:authenticate(conf, ctx)

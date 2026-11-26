@@ -1,0 +1,1594 @@
+# English translations of Chinese texts in bk-bcs/resources.yaml, used by tools/gen_bk_bcs_docs.py.
+# Run `python tools/gen_bk_bcs_docs.py --extract` to list texts that still need translation.
+BCS API 版本，通常为 v4: BCS API version, usually v4
+BCS 项目唯一标识（32 位十六进制字符串，如 MD5）。删除的模板配置所属的项目；与 projectCode 区别：projectID 为内部标识，projectCode 为人类可读的项目英文编码。: 'Unique BCS project identifier (32-character hexadecimal string, such as an MD5). The project that the deleted template configuration belongs to. Difference from projectCode: projectID is the internal identifier, while projectCode is the human-readable project code.'
+BCS 项目唯一标识，32 位十六进制字符串（如 MD5）。与 projectCode 区别：projectID 为 API 内部标识，projectCode 为人类可读的项目英文编码。: 'Unique BCS project identifier, a 32-character hexadecimal string (such as an MD5). Difference from projectCode: projectID is the internal API identifier, while projectCode is the human-readable project code.'
+BCS 项目唯一标识，32 位十六进制字符串（如 MD5）。与 projectCode 区别：projectID 为 API 内部标识，projectCode 为人类可读的项目英文编码。需与集群所属项目一致。: 'Unique BCS project identifier, a 32-character hexadecimal string (such as an MD5). Difference from projectCode: projectID is the internal API identifier, while projectCode is the human-readable project code. Must match the project that the cluster belongs to.'
+CA webhook模式(目前产品化仅支持Web模式): CA webhook mode (currently only Web mode is supported in the product)
+CA webhook模式server配置信息: Server configuration for CA webhook mode
+CA webhook模式token: Token for CA webhook mode
+CC模块ID,CA扩容节点转移模块: CC module ID, the module that nodes scaled up by CA are transferred to
+CC模块ID,CA缩容节点转移模块: CC module ID, the module that nodes scaled down by CA are transferred to
+CC模块ID,master节点转移模块: CC module ID, the module that master nodes are transferred to
+CC模块ID,worker节点转移模块: CC module ID, the module that worker nodes are transferred to
+CC模块名称,CA扩容节点转移模块: CC module name, the module that nodes scaled up by CA are transferred to
+CC模块名称,CA缩容节点转移模块: CC module name, the module that nodes scaled down by CA are transferred to
+CC模块名称,master节点转移模块: CC module name, the module that master nodes are transferred to
+CC模块名称,worker节点转移模块: CC module name, the module that worker nodes are transferred to
+CMDB业务ID: CMDB business ID
+CRD 名称: CRD name
+Chart 名称: Chart name
+Chart 名称，支持模糊搜索: Chart name, supports fuzzy search
+Chart 所属仓库: Repository that the chart belongs to
+Chart 版本: Chart version
+ClusterConnectSetting ApiServer内外网访问信息: 'ClusterConnectSetting: internal and external access information of the API server'
+DataDisk 数据盘定义: 'DataDisk: data disk definition'
+Deployment 扩缩容: Scale a Deployment
+Helm 仓库名称: Helm repository name
+ITSM 单号 ID: ITSM ticket ID
+ITSM 单据数据: ITSM ticket data
+ITSM 单据标题: ITSM ticket title
+ITSM 单据状态: ITSM ticket status
+ITSM 单据链接: ITSM ticket link
+ImageInfo 创建cvm实例的镜像信息: 'ImageInfo: image information used to create CVM instances'
+InstanceTypeConfig 整机资源配置: 'InstanceTypeConfig: whole-machine resource configuration'
+InternetAccessible 公网带宽设置: 'InternetAccessible: public network bandwidth settings'
+Kubernetes集群IPVS特性，默认为false: IPVS feature of the Kubernetes cluster, default false
+LimitRange 名称: LimitRange name
+ModuleInfo 业务模块信息,主要涉及到节点模块转移: 'ModuleInfo: business module information, mainly used for node module transfer'
+NodeGroup 在各个云上的 ID: ID of the NodeGroup on each cloud
+NodeGroup具体依赖的云实现方案，用于方案组合与扩展。默认为空，如果要设置，必须是CloudID: Cloud implementation that the NodeGroup depends on, used for combining and extending implementations. Empty by default; if set, it must be a CloudID
+NodeGroup具体实现，用于覆盖所属cluster中定义的provider信息调整实现的细节。便于在一个云环境中扩展自定义的模板，使用不同: Specific implementation of the NodeGroup, used to override the provider defined in its cluster and adjust implementation details. Makes it easy to extend custom templates in one cloud environment, using different
+Pod CPU limit 使用率: Pod CPU limit usage
+Pod CPU 使用率: Pod CPU usage
+Pod CPU 峰值使用率: Pod peak CPU usage
+Pod CPU 装箱率: Pod CPU packing rate
+Pod 名称: Pod name
+Pod内存使用量: Pod memory usage
+Pod网络发送速率: Pod network transmit rate
+Pod网络接收速率: Pod network receive rate
+PromQL 表达式，标签选择器需包含 cluster_id: PromQL expression; the label selector must include cluster_id
+Prometheus 标签名称: Prometheus label name
+Release 历史记录状态过滤: Filter by release history status
+Release 名称过滤，支持正则表达式: Filter by release name, supports regular expressions
+Release 名称，用于过滤: Release name, used for filtering
+StatefulSet 扩缩容: Scale a StatefulSet
+VPC-CNI网络模式下,弹性网卡IP回收时间: Recycle time of ENI IPs in VPC-CNI network mode
+VPC-CNI网络模式下,弹性网卡的子网ID: Subnet ID of ENIs in VPC-CNI network mode
+VPC-CNI网络模式下申请subnet: Subnets to apply for in VPC-CNI network mode
+YAML 转换为表单化数据: Convert YAML to form data
+allowSkipWhenFailed插件执行失败时是否允许跳过, 默认不允许跳过: 'allowSkipWhenFailed: whether the step can be skipped when the plugin fails, not allowed by default'
+aws EKS升级策略类型(EXTENDED|STANDARD): AWS EKS upgrade policy type (EXTENDED|STANDARD)
+aws的iam role, 用于创建eks集群: AWS IAM role, used to create EKS clusters
+base64 编码的用户脚本，在初始化节点之前执行，注意目前只对添加已有节点生效: 'Base64-encoded user script, executed before the node is initialized. Note: currently only takes effect when adding existing nodes'
+? base64编码的用户脚本，k8s组件运行后执行，需要保证脚本的可重入和重试逻辑。如果要求节点需要在进行初始化完成后才可加入调度可配合 unschedulable 参数使用, 在 userScript 最后初始化完成后, 添加 kubectl uncordon nodename --kubeconfig=/root/.kube/config 命令使节点加入调度
+: Base64-encoded user script, executed after the k8s components are running; the script must be reentrant and retryable. If the node should join scheduling only after initialization completes, use it together with the unschedulable parameter and add the command kubectl uncordon nodename --kubeconfig=/root/.kube/config at the end of userScript so the node joins scheduling
+bksops模板链接，用于发起标准运维事务远程调用: bksops template link, used to call Standard Operations (SOPS) tasks remotely
+buffer-resource-ratio,触发扩容资源阈值百分比，集群资源使用率超过该值，则触发扩容，默认 100: 'buffer-resource-ratio: resource threshold percentage that triggers scale-up; scale-up is triggered when cluster resource usage exceeds this value, default 100'
+bufferResourceCpuRatio,触发扩容资源阈值百分比，集群cpu资源使用率超过该值，则触发扩容，默认 100: 'bufferResourceCpuRatio: resource threshold percentage that triggers scale-up; scale-up is triggered when cluster CPU usage exceeds this value, default 100'
+bufferResourceMemRatio,触发扩容资源阈值百分比，集群mem资源使用率超过该值，则触发扩容，默认 100: 'bufferResourceMemRatio: resource threshold percentage that triggers scale-up; scale-up is triggered when cluster memory usage exceeds this value, default 100'
+businessID. 删除的模板配置所属的业务ID: businessID. Business ID that the deleted template configuration belongs to
+chart版本, 不传版本则获取所有版本的 release: Chart version; releases of all versions are returned if not specified
+cidr自动扩容步长设置(随环境变量配置而变化): CIDR auto scale-up step (varies with environment variable configuration)
+cloud账号创建者: Creator of the cloud account
+cluster-autoscaler等待多长时间将删除未在kubernetes中注册的节点，默认30分钟: How long cluster-autoscaler waits before deleting nodes that are not registered in Kubernetes, default 30 minutes
+clusterID. 集群ID: clusterID. Cluster ID
+consumerID对接resourceManager模块申请资源使用: consumerID, used to apply for resources from the resourceManager module
+cuDNN的Dev名字: cuDNN Dev name
+cuDNN的Doc名字: cuDNN Doc name
+cuDNN的名字: cuDNN name
+cuDNN的版本: cuDNN version
+deleteMode. 删除模式，RETAIN(移除集群，但是保留主机)，TERMINATE(只支持按量计费的机器)，默认是RETAIN: 'deleteMode. Delete mode: RETAIN (remove from the cluster but keep the host), TERMINATE (only supports pay-as-you-go machines). Default RETAIN'
+deleteMode. 删除模式，retain(移除集群节点，但是保留主机)，terminate(只支持按量计费的机器)，默认是RETAIN: 'deleteMode. Delete mode: retain (remove the cluster node but keep the host), terminate (only supports pay-as-you-go machines). Default RETAIN'
+enableVPCCni是否开启VPC-CNI网络模式(使能vpc-cni模式时,新增流程开启): 'enableVPCCni: whether to enable VPC-CNI network mode (when enabled, the add flow is enabled)'
+expander,扩容算法，（默认）random, least-waste, most-pods, priority: 'expander: scale-up algorithm, random (default), least-waste, most-pods, priority'
+idList. 变量定义 id 列表, 以半角逗号、分号或空格作为分隔: idList. List of variable definition IDs, separated by commas, semicolons, or spaces
+instance地域信息: Instance region information
+isExtranet集群内外网访问(true外网访问 false内网访问, 默认false): 'isExtranet: cluster access over the external or internal network (true for external, false for internal, default false)'
+isForce. 不管节点处于任何状态都强制删除，例如可能刚初始化，NotReady等: isForce. Force deletion regardless of node state, for example a node that was just initialized or is NotReady
+key公钥信息(base64存储): Public key information (stored in base64)
+key私钥信息(base64存储): Private key information (stored in base64)
+kubeConfig内/外网访问状态: Internal/external network access status of kubeConfig
+kubeConfig可用性检测: kubeConfig availability check
+kubernetes使用的版本: Kubernetes version in use
+kubernetes使用的版本名称: Name of the Kubernetes version in use
+kubernetes集群上资源ID: Resource ID on the Kubernetes cluster
+kubernetes集群在各云平台上资源ID: Resource ID of the Kubernetes cluster on each cloud platform
+label 联想: Label suggestions
+master节点安全组设置: Security group settings of master nodes
+max-empty-bulk-delete,单次缩容最大节点数: 'max-empty-bulk-delete: maximum number of nodes scaled down at a time'
+max-graceful-termination-sec,缩容时，等待 Pod 退出最长时间: 'max-graceful-termination-sec: maximum time to wait for pods to exit during scale-down'
+max-node-provision-time,等待节点提供最长时间，单位秒，默认 900: 'max-node-provision-time: maximum time to wait for a node to be provisioned, in seconds, default 900'
+max-total-unready-percentage,unready节点超过集群总节点的百分比，超过此阈值则停止自动扩容: 'max-total-unready-percentage: percentage of unready nodes among all cluster nodes; auto scale-up stops when exceeded'
+newPodScaleUpDelay，新pod建立多久之后才触发CA, 默认 0: 'newPodScaleUpDelay: how long after a new pod is created before CA is triggered, default 0'
+nodeGroupID. 下架第三方节点需关联节点池ID: nodeGroupID. The node pool ID is required when removing third-party nodes
+nodeIPs. 需要缩容的IP列表,字符','隔开: nodeIPs. List of IPs to scale down, separated by ','
+nodeTemplateID. 关联的节点模板ID: nodeTemplateID. ID of the associated node template
+nodes. 需要清理回收的IP列表，使用','分割: nodes. List of IPs to clean up and recycle, separated by ','
+nodes. 需要缩容的IP列表,字符','隔开: nodes. List of IPs to scale down, separated by ','
+ok-total-unready-count,允许 unready 节点的数量: 'ok-total-unready-count: number of unready nodes allowed'
+onlyCreateInfo仅录入数据,不执行流程: 'onlyCreateInfo: only record the data without running the flow'
+onlyDeleteInfo. 默认为false。设置为true时，仅删除cluster-manager所记录的信息，不会触发任何自动化流程.: onlyDeleteInfo. Default false. When true, only the information recorded by cluster-manager is deleted and no automated flow is triggered.
+onlyUpdateInfo仅更新数据,不执行流程: 'onlyUpdateInfo: only update the data without running the flow'
+operator. 操作者: operator. Operator
+pod迁移节点所属的clusterID: clusterID of the node that pods are migrated to
+scale-down-delay-after-add,扩容后判断缩容时间间隔，单位秒: 'scale-down-delay-after-add: interval after scale-up before scale-down is evaluated, in seconds'
+scale-down-delay-after-delete,连续两次缩容时间间隔，单位秒: 'scale-down-delay-after-delete: interval between two consecutive scale-downs, in seconds'
+scale-down-delay-after-failure,缩容失败后重试时间间隔，单位秒: 'scale-down-delay-after-failure: retry interval after a scale-down failure, in seconds'
+scale-down-enabled,是否允许缩容节点: 'scale-down-enabled: whether node scale-down is allowed'
+scale-down-gpu-utilization-threshold,触发缩容资源阈值(GPU)，节点资源使用量低于多少百分比判定为空闲，默认为50: 'scale-down-gpu-utilization-threshold: resource threshold (GPU) that triggers scale-down; a node is considered idle when its usage is below this percentage, default 50'
+scale-down-unneeded-time,执行缩容等待时间，节点连续空闲多少分钟后被缩容，默认10分钟: 'scale-down-unneeded-time: wait time before scale-down; a node is scaled down after being idle for this many consecutive minutes, default 10 minutes'
+scale-down-unready-time,unready节点缩容等待时间，单位秒: 'scale-down-unready-time: wait time before scaling down unready nodes, in seconds'
+scale-down-utilization-threshold,触发缩容资源阈值，节点资源使用量低于多少百分比判定为空闲，默认为50: 'scale-down-utilization-threshold: resource threshold that triggers scale-down; a node is considered idle when its usage is below this percentage, default 50'
+scale-up-from-zero,允许自动扩容（没有 ready 节点时）: 'scale-up-from-zero: allow auto scale-up when there are no ready nodes'
+scan-interval,自动扩缩容检测时间间隔，单位为秒，默认为 10: 'scan-interval: auto scaling check interval, in seconds, default 10'
+service数量扩容步长设置: Scale-up step for the number of services
+underlay网络模式下用户手动分配子网的步长: Step for subnets allocated manually by users in underlay network mode
+underlay网络模式下自动分配子网的步长: Step for subnets allocated automatically in underlay network mode
+values 文件内容，越靠后优先级越高: Contents of values files; later files take higher priority
+values 联想: Values suggestions
+virtualNodeIDs. 需要缩容的虚拟节点列表,字符','隔开: virtualNodeIDs. List of virtual nodes to scale down, separated by ','
+worker节点安全组设置: Security group settings of worker nodes
+上一次更新使用的 values 文件: Values files used in the last update
+上架第三方节点需置为true, 且必须关联nodeGroupID: Must be set to true when adding third-party nodes, and nodeGroupID must be specified
+上架节点前置脚本，base64 编码的用户脚本，在初始化节点之前执行，注意目前只对添加已有节点生效: 'Pre-script for adding nodes: base64-encoded user script executed before the node is initialized. Note: currently only takes effect when adding existing nodes'
+上架节点后置脚本, base64编码的用户脚本，k8s组件运行后执行，需要保证脚本的可重入和重试逻辑。如果要求节点需要在进行初始化完成后才可加入调度: 'Post-script for adding nodes: base64-encoded user script executed after the k8s components are running; the script must be reentrant and retryable. If the node should join scheduling only after initialization completes'
+上架节点时可支持设置自定义节点镜像,不设置时复用集群镜像: A custom node image can be set when adding nodes; the cluster image is reused if not set
+上架集群节点: Add nodes to a cluster
+? |-
+  上架集群节点
+
+  指定IP，给集群增加节点(云CVM节点和IDC第三方节点)，会触发相关自动化流程。
+: |-
+  Add nodes to a cluster
+
+  Add nodes to a cluster by IP (cloud CVM nodes and IDC third-party nodes). This triggers the related automated flow.
+? |-
+  上架集群节点
+
+  指定IP，给集群增加节点(云CVM节点和IDC第三方节点)，会触发相关自动化流程。（应用态）
+: |-
+  Add nodes to a cluster
+
+  Add nodes to a cluster by IP (cloud CVM nodes and IDC third-party nodes). This triggers the related automated flow. (App-only)
+? |-
+  下架集群节点
+
+  指定IP地址缩容集群node, 支持云和第三方节点。
+: |-
+  Remove nodes from a cluster
+
+  Scale down cluster nodes by IP address. Both cloud and third-party nodes are supported.
+? |-
+  下架集群节点
+
+  指定IP地址缩容集群node, 支持云和第三方节点。（应用态）
+: |-
+  Remove nodes from a cluster
+
+  Scale down cluster nodes by IP address. Both cloud and third-party nodes are supported. (App-only)
+下载chart: Download a chart
+下载任务执行记录: Download task execution records
+下载容器日志: Download container logs
+业务 ID: Business ID
+业务ID: Business ID
+业务是否开启 BCS 容器服务: Whether the business has BCS Container Service enabled
+业务部署类型, 保留字段, 1:物理机部署, 2:容器部署: 'Business deployment type, reserved field, 1: physical machine deployment, 2: container deployment'
+中心ID, 保留字段, 默认为0: Center ID, reserved field, default 0
+中心名称, 保留字段, 默认为空: Center name, reserved field, default empty
+为 0 时比较当前渲染结果与已部署的最新版本，否则比较最新版本与指定版本: When 0, compares the current rendering result with the latest deployed version; otherwise compares the latest version with the specified version
+事业群ID, 保留字段, 默认为0: Business group ID, reserved field, default 0
+事业群名称, 保留字段, 默认为空: Business group name, reserved field, default empty
+事件来源组件过滤，多个以英文逗号分隔: Filter by event source component, separated by commas
+事件环境，K8S 集群为 k8s: Event environment, k8s for K8S clusters
+事件类型过滤，多个以英文逗号分隔: Filter by event type, separated by commas
+事件级别过滤，如 Normal、Warning，多个以英文逗号分隔: Filter by event level, such as Normal or Warning, separated by commas
+云 ID: Cloud ID
+云provider导入集群模式: Cluster import mode of the cloud provider
+云vpc下cidr冲突检测: CIDR conflict check in the cloud VPC
+云凭证ID: Cloud credential ID
+云区域 ID: Cloud area ID
+云区域ID: Cloud area ID
+云区域名称: Cloud area name
+云厂商模板 ID，如 tencentCloud: Cloud provider template ID, such as tencentCloud
+云地域信息: Cloud region information
+云服务商实现类型，如 qcloud/aws/blueking: Cloud provider implementation type, such as qcloud/aws/blueking
+云服务商类型，如：aws/azure/gcp: Cloud provider type, such as aws/azure/gcp
+云模板网络配置信息: Network configuration of the cloud template
+云模板配置信息: Configuration of the cloud template
+云模版ID, 集群所属云进行流程管理: Cloud template ID; the flows are managed by the cloud that the cluster belongs to
+云类型ID: Cloud type ID
+云账号 ID: Cloud account ID
+云账号ID: Cloud account ID
+'云集群ID(例如: 腾讯云: cls-xxx)': 'Cloud cluster ID (for example, Tencent Cloud: cls-xxx)'
+仅 all=true 时生效，按项目名称或英文名模糊查询，或按项目 ID、业务 ID 精确查询: 'Only takes effect when all=true: fuzzy search by project name or project code, or exact match by project ID or business ID'
+仅写入节点信息，默认是false。仅写入节点信息时，会通过cluster所属cloudprovider查询节点信息，并设置为RUNNING。: Only record the node information, default false. When only recording node information, the node information is queried through the cloud provider of the cluster and set to RUNNING.
+仅创建集群信息，不进行真实集群创建，默认为false: Only create the cluster information without actually creating the cluster, default false
+仅更新CA组件配置参数信息,不触发流程: Only update the CA component configuration without triggering the flow
+从文件中导入变量: Import variables from a file
+仓库名称: Repository name
+任务 ID: Task ID
+任务时间配置信息: Task time configuration
+任务步骤超时时间配置: Timeout configuration of task steps
+任务类型，如 CreateCluster、AddNodesToCluster 等: Task type, such as CreateCluster or AddNodesToCluster
+任务跳过的发起人: User who skipped the task
+任务重试发起人: User who retried the task
+优先级低于此值的 pod，pending 不会触发扩容，缩容时会直接 kill, 默认值-10: Pending pods with a priority lower than this value do not trigger scale-up and are killed directly during scale-down, default -10
+会话有效期（分钟），0 或未设置时使用服务默认值: Session validity period (minutes); the service default is used when 0 or not set
+伸缩组最小实例数: Minimum number of instances in the scaling group
+使用的安全组，只有外网访问需要传递（开启外网访问时必传）: Security group to use; only required for external network access (required when external access is enabled)
+信息创建者: Creator of the information
+信息更新者: Updater of the information
+修改nodeGroup: Update a nodeGroup
+修改nodeGroup的autoscaling扩容上限: Update the autoscaling upper limit of a nodeGroup
+修改nodeGroup的autoscaling扩容下限: Update the autoscaling lower limit of a nodeGroup
+? |-
+  停止集群组件运行
+
+  停止组件实例运行，保留配置相关信息。
+: |-
+  Stop a cluster add-on
+
+  Stop the add-on instance while keeping its configuration.
+停用日志采集规则: Disable a log collection rule
+允许访问Kubernetes API Server的公网Ip cidr: Public IP CIDRs allowed to access the Kubernetes API server
+公网ip地址: Public IP address
+公网出带宽上限，单位：Mbps。默认值：0Mbps。: 'Upper limit of public outbound bandwidth, in Mbps. Default: 0 Mbps.'
+共享带宽包ID: Shared bandwidth package ID
+共享开始时间: Sharing start time
+共享查看人: Viewers of the sharing
+共享状态，[active生效中, expired已过期, suspended已暂停]: 'Sharing status, [active: in effect, expired: expired, suspended: suspended]'
+共享策略: Sharing policy
+共享策略 [elastic弹性共享模式, rigid刚性共享模式]: 'Sharing policy [elastic: elastic sharing mode, rigid: rigid sharing mode]'
+共享结束时间: Sharing end time
+关联的节点模板ID: ID of the associated node template
+? |-
+  关闭节点池节点自动扩缩容
+
+  关闭节点组的自动伸缩功能。
+: |-
+  Disable node autoscaling of a node pool
+
+  Disable autoscaling of a node group.
+分页偏移量: Pagination offset
+分页偏移量；查询有权限的项目时仅 all=true 生效: Pagination offset; only takes effect with all=true when querying authorized projects
+切换日志存储集群: Switch the log storage cluster
+切换集群的网络模式: Switch the network mode of a cluster
+创建 ConfigMap: Create a ConfigMap
+创建 CronJob: Create a CronJob
+创建 DaemonSet: Create a DaemonSet
+创建 Deployment: Create a Deployment
+创建 Endpoints: Create Endpoints
+创建 HPA: Create an HPA
+创建 Ingress: Create an Ingress
+创建 Job: Create a Job
+创建 PersistentVolume: Create a PersistentVolume
+创建 PersistentVolumeClaim: Create a PersistentVolumeClaim
+创建 Pod: Create a Pod
+创建 Pod LimitRange: Create a Pod LimitRange
+创建 Secret: Create a Secret
+创建 Service: Create a Service
+创建 ServiceAccount: Create a ServiceAccount
+创建 ServiceMonitor: Create a ServiceMonitor
+创建 StatefulSet: Create a StatefulSet
+创建 StorageClass: Create a StorageClass
+创建 api resources资源对象: Create an API resources object
+创建 自定义资源: Create a custom resource
+? |-
+  创建Cluster
+
+  创建Cluster，集群类型兼容联邦集群和独立集群。
+: |-
+  Create a cluster
+
+  Create a cluster. Both federated clusters and standalone clusters are supported.
+? |-
+  创建Cluster
+
+  创建Cluster，集群类型兼容联邦集群和独立集群。（应用态）
+: |-
+  Create a cluster
+
+  Create a cluster. Both federated clusters and standalone clusters are supported. (App-only)
+创建eks节点池时指定的iam角色名称: Name of the IAM role specified when creating an EKS node pool
+创建云账号信息: Create a cloud account
+创建人: Creator
+创建人员名称: Creator name
+创建仓库: Create a repository
+创建共享集群命名空间 ITSM 回调（应用态）: ITSM callback for creating a shared cluster namespace (app-only)
+创建其他配额: Create other quotas
+创建变量: Create a variable
+创建命名空间: Create a namespace
+创建命名空间（应用态）: Create a namespace (app-only)
+? 创建实例失败时的重试策略：IMMEDIATE_RETRY(最大5次)，INCREMENTAL_INTERVALS，NO_RETRY。默认值为IMMEDIATE_RETRY。扩容时默认会组合subnet和zone信息逐一尝试实例创建直到最大失败次数或者所有组合全失败。
+: 'Retry policy when instance creation fails: IMMEDIATE_RETRY (at most 5 times), INCREMENTAL_INTERVALS, NO_RETRY. Default IMMEDIATE_RETRY. During scale-up, combinations of subnet and zone are tried one by one until the maximum number of failures is reached or all combinations fail.'
+创建日志采集规则: Create a log collection rule
+创建时间: Creation time
+创建模板文件元数据: Create template file metadata
+创建模板文件文件夹: Create a template file folder
+创建模板文件文件夹收藏: Add a template file folder to favorites
+创建模板文件版本: Create a template file version
+? |-
+  创建模板配置
+
+  创建新的模板配置，需要提供完整的配置信息。
+: |-
+  Create a template configuration
+
+  Create a new template configuration; the complete configuration must be provided.
+创建用户 token: Create a user token
+创建者: Creator
+? |-
+  创建节点组
+
+  创建节点组资源，用于弹性伸缩。。
+: |-
+  Create a node group
+
+  Create a node group resource for autoscaling.
+创建虚拟集群: Create a virtual cluster
+创建视图配置: Create a view configuration
+创建集群Master节点来源, 默认false表示使用已有节点; 为true时, 需要生成master instance: Source of master nodes when creating a cluster. Default false means existing nodes are used; when true, master instances are generated
+创建集群上架节点时的节点模板: Node template used when adding nodes during cluster creation
+创建集群导入集群数据时设置集群状态,默认情况下设置空即可,仅onlyCreateInfo为true时起作用: Cluster status set when importing cluster data during cluster creation. Usually leave it empty; only takes effect when onlyCreateInfo is true
+创建集群时 autoGenerateMasterNodes 为true, 系统自动生成master节点, 需要指定instances生成的配置信息,支持不同可用区实例: When autoGenerateMasterNodes is true during cluster creation, the system generates master nodes automatically; the configuration for generating instances must be specified, and instances in different zones are supported
+创建集群时推荐的节点池配置: Recommended node pool configuration when creating a cluster
+创建集群时的节点池信息: Node pool information when creating a cluster
+? |-
+  创建集群节点模版
+
+  创建集群节点模版(项目维度)。
+: |-
+  Create a cluster node template
+
+  Create a cluster node template (project level).
+? |-
+  创建项目
+
+  创建项目信息。
+: |-
+  Create a project
+
+  Create project information.
+? |-
+  创建项目
+
+  创建项目信息。（应用态）
+: |-
+  Create a project
+
+  Create project information. (App-only)
+删除 ConfigMap: Delete a ConfigMap
+删除 CronJob: Delete a CronJob
+删除 DaemonSet: Delete a DaemonSet
+删除 Deployment: Delete a Deployment
+删除 Endpoints: Delete Endpoints
+删除 HPA: Delete an HPA
+删除 Ingress: Delete an Ingress
+删除 Job: Delete a Job
+删除 PersistentVolumeClaim: Delete a PersistentVolumeClaim
+删除 Pod: Delete a Pod
+删除 Pod LimitRange: Delete a Pod LimitRange
+删除 Secret: Delete a Secret
+删除 Service: Delete a Service
+删除 ServiceAccount: Delete a ServiceAccount
+删除 ServiceMonitor: Delete a ServiceMonitor
+删除 StatefulSet: Delete a StatefulSet
+删除 api resources资源对象: Delete an API resources object
+删除 chart: Delete a chart
+删除 chart version: Delete a chart version
+删除 release: Delete a release
+删除 自定义资源: Delete a custom resource
+删除Cloud 账号信息: Delete a cloud account
+删除Cluster: Delete a cluster
+删除NodeGroup: Delete a NodeGroup
+删除共享集群命名空间 ITSM 回调（应用态）: ITSM callback for deleting a shared cluster namespace (app-only)
+删除其他配额: Delete other quotas
+删除单个视图配置: Delete a view configuration
+删除命名空间: Delete a namespace
+删除日志采集规则: Delete a log collection rule
+删除模板文件元数据: Delete template file metadata
+删除模板文件文件夹: Delete a template file folder
+删除模板文件文件夹收藏: Remove a template file folder from favorites
+删除模板文件版本: Delete a template file version
+? |-
+  删除模板配置信息
+
+  根据配置ID删除特定的模板配置。
+: |-
+  Delete a template configuration
+
+  Delete a specific template configuration by configuration ID.
+删除用户 token: Delete a user token
+删除节点模板信息: Delete a node template
+删除虚拟集群: Delete a virtual cluster
+升级 release: Upgrade a release
+单据审批结果: Ticket approval result
+单节点pod数量配置: Number of pods per node
+? |-
+  卸载集群组件
+
+  删除组件所有内容。
+: |-
+  Uninstall a cluster add-on
+
+  Delete all content of the add-on.
+变量 ID: Variable ID
+变量 key: Variable key
+变量 key, 项目内唯一, 长度不能超过64字符: Variable key, unique within the project, no longer than 64 characters
+变量 key，项目内唯一，长度不能超过64字符: Variable key, unique within the project, no longer than 64 characters
+变量ID: Variable ID
+变量key: Variable key
+变量作用域: Variable scope
+'变量作用域, 取值范围: global, cluster, namespace': 'Variable scope, valid values: global, cluster, namespace'
+变量作用域，取值范围：global, cluster, namespace: 'Variable scope, valid values: global, cluster, namespace'
+变量值: Variable value
+变量名称: Variable name
+变量名称, 长度不能超过32字符: Variable name, no longer than 32 characters
+变量的值: Value of the variable
+变量说明与描述, 限制在100字符以内: Variable description, within 100 characters
+变量默认值: Default value of the variable
+可用区Id: Zone ID
+可用区名称: Zone name
+可用区域: Zone
+可选值：PRIORITY，EQUALITY。PRIORITY：默认在高优先级的子网与可用区创建实例。EQUALITY：所有可用区、子网机会均衡: 'Valid values: PRIORITY, EQUALITY. PRIORITY: instances are created in higher-priority subnets and zones by default. EQUALITY: all zones and subnets have equal chances'
+同步命名空间: Sync namespaces
+名称，用于过滤: Name, used for filtering
+启用日志采集规则: Enable a log collection rule
+命名空间: Namespace
+命名空间变量值: Namespace variable value
+命名空间变量列表: List of namespace variables
+命名空间名称: Namespace name
+命名空间名称，最长 63 字符，使用小写字母、数字和连字符: Namespace name, at most 63 characters, using lowercase letters, digits, and hyphens
+命名空间标签: Namespace labels
+命名空间注解: Namespace annotations
+命名空间过滤，多个以英文逗号分隔；共享集群需指定: Filter by namespace, separated by commas; required for shared clusters
+命名空间配额: Namespace quota
+命名空间，用于过滤指定命名空间下的 Release: Namespace, used to filter releases in the specified namespace
+? |-
+  回收节点组中的节点
+
+  指定IP地址从节点组中移除，也从集群中移除，并清理资源回收节点。该接口为异步接口，当该接口正常返回时，仅能确认清理任务正常创建，不能保证节点清理已经完成，如果需要确认进度，需要通过返回的Task...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。
+: |-
+  Recycle nodes in a node group
+
+  Remove the nodes with the specified IP addresses from the node group and the cluster, and clean up and recycle them. This is an asynchronous API: a successful response only confirms that the cleanup task was created, not that node cleanup has finished. To check progress, use the returned Task.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded.
+? |-
+  回收节点组中的节点
+
+  指定IP地址从节点组中移除，也从集群中移除，并清理资源回收节点。该接口为异步接口，当该接口正常返回时，仅能确认清理任务正常创建，不能保证节点清理已经完成，如果需要确认进度，需要通过返回的Task...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。（应用态）
+: |-
+  Recycle nodes in a node group
+
+  Remove the nodes with the specified IP addresses from the node group and the cluster, and clean up and recycle them. This is an asynchronous API: a successful response only confirms that the cleanup task was created, not that node cleanup has finished. To check progress, use the returned Task.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded. (App-only)
+? |-
+  回收节点组中的节点，使用query参数指定需要清理的节点
+
+  指定IP地址从节点组中移除，也从集群中移除，并清理资源回收节点。该接口为异步接口，当该接口正常返回时，仅能确认清理任务正常创建，不能保证节点清理已经完成，如果需要确认进度，需要通过返回的Task...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。
+: |-
+  Recycle nodes in a node group, specifying the nodes to clean up with query parameters
+
+  Remove the nodes with the specified IP addresses from the node group and the cluster, and clean up and recycle them. This is an asynchronous API: a successful response only confirms that the cleanup task was created, not that node cleanup has finished. To check progress, use the returned Task.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded.
+? |-
+  回收节点组中的节点，使用query参数指定需要清理的节点
+
+  指定IP地址从节点组中移除，也从集群中移除，并清理资源回收节点。该接口为异步接口，当该接口正常返回时，仅能确认清理任务正常创建，不能保证节点清理已经完成，如果需要确认进度，需要通过返回的Task...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。（应用态）
+: |-
+  Recycle nodes in a node group, specifying the nodes to clean up with query parameters
+
+  Remove the nodes with the specified IP addresses from the node group and the cluster, and clean up and recycle them. This is an asynchronous API: a successful response only confirms that the cleanup task was created, not that node cleanup has finished. To check progress, use the returned Task.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded. (App-only)
+回滚 DaemonSet Revision: Roll back a DaemonSet revision
+回滚 Deployment Revision: Roll back a Deployment revision
+回滚 StatefulSet Revision: Roll back a StatefulSet revision
+回滚 release: Roll back a release
+回滚 自定义资源 Revision: Roll back a custom resource revision
+地域: Region
+地域信息: Region information
+复制模板文件文件夹: Copy a template file folder
+如果该集群为联邦集群的一部分，用该ID记录联邦Host信息: If this cluster is part of a federated cluster, this ID records the federation host information
+子网ID, 和可用区域一一对应: Subnet ID, one-to-one with the zone
+安装 release: Install a release
+安装、升级、回滚时预览 release yaml: Preview the release YAML for install, upgrade, or rollback
+安装集群组件: Install a cluster add-on
+定时cron时区,如果不执行时区则默认是服务所在时区: Time zone of the cron schedule; defaults to the time zone of the service if not specified
+定时cron时间: Cron schedule
+定时扩缩job名称: Name of the scheduled scaling job
+定时自动扩容集群节点配置信息: Configuration for scheduled auto scale-up of cluster nodes
+容器 CPU limit: Container CPU limit
+容器 CPU 使用率: Container CPU usage
+容器 ID，与 namespace、pod_name、container_name 组合至少提供一种: Container ID; provide at least one of this or the combination of namespace, pod_name, and container_name
+容器内存 limit: Container memory limit
+容器内存使用量: Container memory usage
+容器名称: Container name
+容器实时日志流（SSE）: Real-time container log stream (SSE)
+容器平台项目ID，用于查询使用某个镜像的集群信息列表: Container Service project ID, used to query the list of clusters that use an image
+容器磁盘写入量: Container disk write volume
+容器磁盘读取量: Container disk read volume
+容器运行时: Container runtime
+容器运行时版本: Container runtime version
+密钥ID，必填字段: Secret ID, required
+导入模板文件: Import template files
+? |-
+  导入用户Cluster任务
+
+  导入用户集群(支持多云集群导入功能: 集群ID/kubeConfig)。
+: |-
+  Import a user cluster task
+
+  Import a user cluster (multi-cloud cluster import is supported: cluster ID/kubeConfig).
+? |-
+  导入用户Cluster任务
+
+  导入用户集群(支持多云集群导入功能: 集群ID/kubeConfig)。（应用态）
+: |-
+  Import a user cluster task
+
+  Import a user cluster (multi-cloud cluster import is supported: cluster ID/kubeConfig). (App-only)
+导入集群关联的cloud凭证信息, 可以为空; 当为空时, 可以通过cloud获取cloud凭证信息: Cloud credential associated with the imported cluster, can be empty; when empty, the cloud credential can be obtained from the cloud
+导入集群版本信息: Version information of the imported cluster
+导入集群的额外集群ID标识信息,默认时空值: Additional cluster ID of the imported cluster, empty by default
+导入集群的额外集群ID标识信息,默认时空值(废弃): Additional cluster ID of the imported cluster, empty by default (deprecated)
+导出模板文件: Export template files
+展示 vcluster 的 host 共享集群，默认全部展示: Show the host shared clusters of vclusters, all shown by default
+开启/关闭集群弹性扩缩容: Enable or disable cluster autoscaling
+开启/关闭集群弹性扩缩容（应用态）: Enable or disable cluster autoscaling (app-only)
+开启监控不健康节点替换服务，默认false。连续1分钟ping不通则视为不健康！: Enable the service that monitors and replaces unhealthy nodes, default false. A node is considered unhealthy if it cannot be pinged for 1 consecutive minute!
+开启自动升级GKE版本功能,如果集群为发布版本,则强制开启: Enable automatic GKE version upgrade; forcibly enabled if the cluster is on a release channel
+? |-
+  开启节点池节点自动扩缩容
+
+  开启节点组的自动伸缩功能。
+: |-
+  Enable node autoscaling of a node pool
+
+  Enable autoscaling of a node group.
+开始供应时间 UTC格式: Supply start time in UTC
+开始供应时间 UTC格式：2024-01-25 23:59:59: 'Supply start time in UTC: 2024-01-25 23:59:59'
+开始时间，RFC3339 或 Unix 秒级时间戳: Start time, RFC3339 or Unix timestamp in seconds
+开始时间，Unix 秒级时间戳: Start time, Unix timestamp in seconds
+引擎类型，[k8s, mesos]，默认k8s: Engine type, [k8s, mesos], default k8s
+引擎类型，默认k8s: Engine type, default k8s
+弹性伸缩期望实例数: Desired number of instances for autoscaling
+弹性伸缩组ID，信息创建时忽略，该ID为自建ID或者云设施ID: Autoscaling group ID, ignored when the information is created; the ID is a self-built ID or a cloud infrastructure ID
+弹性伸缩组名称: Autoscaling group name
+弹性伸缩组所属VPC ID: VPC ID of the autoscaling group
+弹性伸缩组扩容实例首选的可用区ID，多个可用区按照先后顺序确认优先级，靠前优先级高: Preferred zone IDs for instances scaled up by the autoscaling group; multiple zones are prioritized in order, earlier ones first
+弹性伸缩组扩容实例首选的的子网ID，多个子网ID按照先后顺序确认优先级，靠前优先级高: Preferred subnet IDs for instances scaled up by the autoscaling group; multiple subnet IDs are prioritized in order, earlier ones first
+弹性伸缩组最大实例数: Maximum number of instances in the autoscaling group
+弹性伸缩组默认扩缩容冷却周期，默认300秒: Default scaling cooldown period of the autoscaling group, default 300 seconds
+当clusterCategory参数为importer时, 主要用于区分该集群是kubeConfig/cloud导入,默认为空: When clusterCategory is importer, used to indicate whether the cluster was imported via kubeConfig or cloud, empty by default
+当前使用者，仍需通过后端身份认证与集群权限校验: Current user; backend identity authentication and cluster permission checks still apply
+当选择Cilium Overlay网络插件时，TKE会从该子网获取2个IP用来创建内网负载均衡: When the Cilium Overlay network plugin is selected, TKE takes 2 IPs from this subnet to create an internal load balancer
+忽略DaemonSet的资源计算: Ignore DaemonSet resources in the calculation
+忽略kube-system NS下非DaemonSet管理的Pod的节点，默认false: Ignore nodes with pods in kube-system that are not managed by a DaemonSet, default false
+忽略有本地存储的节点，默认为false: Ignore nodes with local storage, default false
+截止供应时间 UTC格式: Supply end time in UTC
+截止供应时间 UTC格式：2024-01-31 23:59:59: 'Supply end time in UTC: 2024-01-31 23:59:59'
+所属云provider: Cloud provider that it belongs to
+手动扩容操作,用户手动扩容操作不做数据回退清理，展示具体的步骤，支持用户重试: 'Manual scale-up: data is not rolled back or cleaned up for manual scale-up by users; the specific steps are shown and users can retry'
+扩容失败时是否允许跳过流程, 默认不允许跳过: Whether the flow can be skipped when scale-up fails, not allowed by default
+扩容操作人员: Operator of the scale-up
+扩容模式，CLASSIC_SCALING(默认)：扩容时创建新实例，缩容时销毁实例；WAKE_UP_STOPPED_SCALING：缩容时关机不销毁，扩容时优先唤醒关机实例。: 'Scaling mode. CLASSIC_SCALING (default): create new instances on scale-up and destroy instances on scale-down; WAKE_UP_STOPPED_SCALING: shut down instances instead of destroying them on scale-down, and wake up stopped instances first on scale-up.'
+扩容的集群节点IP地址: IP addresses of the cluster nodes to scale up
+扩容节点CC业务ID, 默认是集群所属业务ID: CC business ID of the scaled-up nodes, defaults to the business ID of the cluster
+扩容节点前置脚本, base64 编码的用户脚本. 在初始化节点之前执行，注意目前只对添加已有节点生效: 'Pre-script for scaling up nodes: base64-encoded user script. Executed before the node is initialized. Note: currently only takes effect when adding existing nodes'
+? 扩容节点后置脚本, base64编码的用户脚本. k8s组件运行后执行，需要保证脚本的可重入和重试逻辑。如果要求节点需要在进行初始化完成后才可加入调度可配合 unschedulable 参数使用, 在 userScript 最后初始化完成后, 添加 kubectl uncordon nodename --kubeconfig=/root/.kube/config 命令使节点加入调度
+: 'Post-script for scaling up nodes: base64-encoded user script. Executed after the k8s components are running; the script must be reentrant and retryable. If the node should join scheduling only after initialization completes, use it together with the unschedulable parameter and add the command kubectl uncordon nodename --kubeconfig=/root/.kube/config at the end of userScript so the node joins scheduling'
+扩容节点如果需要加入NodeGroup，需要填写关联ID: If the scaled-up nodes need to join a NodeGroup, specify the associated ID
+? |-
+  扩容项目资源quota
+
+  扩容项目quota
+: |-
+  Scale up project resource quota
+
+  Scale up a project quota
+? |-
+  扩容项目资源quota
+
+  扩容项目quota（应用态）
+: |-
+  Scale up project resource quota
+
+  Scale up a project quota (app-only)
+? |-
+  批量下架集群节点
+
+  批量下架集群节点(包括集群手动上下架节点、CA节点、第三方节点等)。
+: |-
+  Remove cluster nodes in batches
+
+  Remove cluster nodes in batches (including nodes added or removed manually, CA nodes, third-party nodes, and so on).
+? |-
+  批量下架集群节点
+
+  批量下架集群节点(包括集群手动上下架节点、CA节点、第三方节点等)。（应用态）
+: |-
+  Remove cluster nodes in batches
+
+  Remove cluster nodes in batches (including nodes added or removed manually, CA nodes, third-party nodes, and so on). (App-only)
+批量删除 ServiceMonitor: Delete ServiceMonitors in batches
+批量删除变量定义: Delete variable definitions in batches
+批量查询节点指标概览: Query node metric overviews in batches
+挂载目录: Mount directory
+挂载设备名或分区名，当且仅当添加已有节点时需要: Mount device name or partition name, required only when adding existing nodes
+指定命名空间查询，默认全部命名空间: Namespace to query; all namespaces by default
+按操作查询用户权限: Query user permissions by action
+按项目中文名称模糊查询: Fuzzy search by project name
+按项目英文名过滤: Filter by project code
+按项目集群类型过滤，如 k8s、mesos: Filter by project cluster type, such as k8s or mesos
+插件系统，本插件为bksops: Plugin system; this plugin is bksops
+撤回命名空间审批: Withdraw a namespace approval
+操作人: Operator
+操作人员: Operator
+操作人员名称: Operator name
+操作人，仍需通过后端身份认证与项目权限校验: Operator; backend identity authentication and project permission checks still apply
+操作状态过滤: Filter by operation status
+操作类型过滤: Filter by operation type
+操作者: Operator
+操作者，传入时获取该用户对应集群的权限信息: Operator; when specified, returns the permissions of this user on the corresponding clusters
+数据盘信息，无默认设置则不购买: Data disk information; not purchased if there is no default setting
+数据盘信息，无默认设置则不购买(已废弃掉，统一通过 CloudDataDisk字段兼容): Data disk information; not purchased if there is no default setting (deprecated, use the CloudDataDisk field instead)
+数据盘信息，无默认设置则不购买. 多盘数据盘挂载信息：新建节点时请确保购买CVM的参数传递了购买多个数据盘的信息该参数主要是针对自动生产机器且设置多数据盘场景: 'Data disk information; not purchased if there is no default setting. Mount information of multiple data disks: when creating nodes, make sure the CVM purchase parameters include the information for purchasing multiple data disks. This parameter is mainly for scenarios where machines are produced automatically with multiple data disks'
+数据盘大小，10G起跳，默认为0，为0时不购买: Data disk size, starting from 10G, default 0; not purchased when 0
+数据盘类型，LOCAL_BASIC（默认）,LOCAL_SSD,CLOUD_BASE,CLOUD_SSD,CLOUD_PREMIUM(高性能云硬盘): 'Data disk type: LOCAL_BASIC (default), LOCAL_SSD, CLOUD_BASE, CLOUD_SSD, CLOUD_PREMIUM (premium cloud disk)'
+文件系统(ext3/ext4/xfs): File system (ext3/ext4/xfs)
+新实例初始化taints信息: Initial taints of new instances
+新实例初始设置password: Initial password of new instances
+新实例初始设置password,如果不设置系统自动生成: Initial password of new instances; generated automatically if not set
+新实例初始设置username: Initial username of new instances
+新实例启动时的是否开启云安全, 选填 qcloud默认开启: Whether to enable cloud security when new instances start, optional; enabled by default for qcloud
+新实例启动时的是否开启云安全, 选填 yunti默认关闭: Whether to enable cloud security when new instances start, optional; disabled by default for yunti
+新实例启动时的是否开启云监控, 选填 默认开启: Whether to enable cloud monitoring when new instances start, optional, enabled by default
+新实例安全组关联的ID列表，如果不填写，BCS默认使用各云信息配置中预留的信息: List of security group IDs associated with new instances; if not specified, BCS uses the information reserved in each cloud configuration
+新实例安全组关联的ID列表，如果不填写，使用系统默认的安全组信息: List of security group IDs associated with new instances; if not specified, the system default security groups are used
+新实例选用的系统OS，参照云信息中配置的默认值: OS of new instances; see the default value in the cloud configuration
+时间序列选择器，可重复传入，如 '{cluster_id="BCS-K8S-00000"}': Time series selector, can be specified multiple times, such as '{cluster_id="BCS-K8S-00000"}'
+时间序列选择器，至少一个，标签需包含 cluster_id: Time series selector, at least one; labels must include cluster_id
+是否GPU节点: Whether it is a GPU node
+是否为业务独占集群: Whether the cluster is exclusive to the business
+是否为业务独占集群,默认为true: Whether the cluster is exclusive to the business, default true
+是否为保密项目, 默认为false: Whether it is a confidential project, default false
+是否为公共集群,默认false: Whether it is a public cluster, default false
+是否为公共集群,默认false(废弃): Whether it is a public cluster, default false (deprecated)
+是否为共享集群,默认false: Whether it is a shared cluster, default false
+是否使用蓝鲸提供的资源池, 主要用于资源计费, 默认false: Whether to use the resource pool provided by BlueKing, mainly for resource billing, default false
+是否分配公网IP。默认为false。: Whether to assign a public IP. Default false.
+是否可编辑: Whether it is editable
+是否启用MIG特性: Whether to enable the MIG feature
+是否启用过滤: Whether to enable filtering
+是否启用集群删除保护: Whether to enable cluster deletion protection
+是否启用额度共享: Whether to enable quota sharing
+是否开启审计开关: Whether to enable auditing
+是否开启弹性伸缩，默认false: Whether to enable autoscaling, default false
+是否开启自动变配集群等级，针对托管集群生效: Whether to enable automatic cluster level adjustment, applies to managed clusters
+是否开启集群扩缩容: Whether to enable cluster scaling
+是否是第三方节点(IDC节点). 下架第三方节点需置为true, 且必须关联nodeGroupID: Whether it is a third-party node (IDC node). Must be set to true when removing third-party nodes, and nodeGroupID must be specified
+是否显示密码: Whether to show the password
+是否自动化格式盘并挂载: Whether to automatically format and mount the disk
+是否跳过执行系统初始化, 默认执行: Whether to skip system initialization; executed by default
+是否返回 websocket_url: Whether to return websocket_url
+是否重装master节点的系统，机器被托管情况下有效: Whether to reinstall the system of master nodes, valid when the machines are managed
+普通模板文件转换为 Helm 格式: Convert normal template files to Helm format
+更新 ConfigMap: Update a ConfigMap
+更新 CronJob: Update a CronJob
+更新 DaemonSet: Update a DaemonSet
+更新 Deployment: Update a Deployment
+更新 Endpoints: Update Endpoints
+更新 HPA: Update an HPA
+更新 Ingress: Update an Ingress
+更新 Job: Update a Job
+更新 PersistentVolumeClaim: Update a PersistentVolumeClaim
+更新 Pod: Update a Pod
+更新 Pod LimitRange: Update a Pod LimitRange
+更新 Secret: Update a Secret
+更新 Service: Update a Service
+更新 ServiceAccount: Update a ServiceAccount
+更新 ServiceMonitor: Update a ServiceMonitor
+更新 StatefulSet: Update a StatefulSet
+更新 api resources资源对象: Update an API resources object
+更新 自定义资源: Update a custom resource
+? |-
+  更新Cluster
+
+  更新Cluster信息，该接口仅用于更新信息，不会触发任何集群管理的自动化动作。。
+: |-
+  Update a cluster
+
+  Update cluster information. This API only updates information and does not trigger any automated cluster management actions.
+? |-
+  更新ClusterAutoScalingOption, 该接口为全量更新
+
+  更新ClusterAutoscalingOption，一个ClusterAutoScalingOption对应一个集群，索引信息为clusterID。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。
+: |-
+  Update ClusterAutoScalingOption (full update)
+
+  Update ClusterAutoscalingOption. Each ClusterAutoScalingOption corresponds to one cluster and is indexed by clusterID. Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded.
+? |-
+  更新ClusterAutoScalingOption, 该接口为全量更新
+
+  更新ClusterAutoscalingOption，一个ClusterAutoScalingOption对应一个集群，索引信息为clusterID。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。（应用态）
+: |-
+  Update ClusterAutoScalingOption (full update)
+
+  Update ClusterAutoscalingOption. Each ClusterAutoScalingOption corresponds to one cluster and is indexed by clusterID. Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded. (App-only)
+更新ClusterAutoscalingOption使用的资源池，主要应用于自研云便于产品记忆上次用户使用的资源池: Update the resource pool used by ClusterAutoscalingOption, mainly for self-developed clouds so the product remembers the resource pool the user used last time
+? |-
+  更新DesiredNode信息
+
+  更新NodeGroup中autoscaling信息的DesiredNode信息，该更新会导致NodeGroup通过资源池引入机器进行初始化并加入集群。该接口设置的desiredNode只能比当前规模大，不能比之前小；如果要...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。
+: |-
+  Update DesiredNode
+
+  Update DesiredNode in the autoscaling information of a NodeGroup. This causes the NodeGroup to bring in machines from the resource pool, initialize them, and add them to the cluster. The desiredNode set by this API can only be larger than the current size, not smaller; if you want to.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded.
+? |-
+  更新DesiredNode信息
+
+  更新NodeGroup中autoscaling信息的DesiredNode信息，该更新会导致NodeGroup通过资源池引入机器进行初始化并加入集群。该接口设置的desiredNode只能比当前规模大，不能比之前小；如果要...。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。（应用态）
+: |-
+  Update DesiredNode
+
+  Update DesiredNode in the autoscaling information of a NodeGroup. This causes the NodeGroup to bring in machines from the resource pool, initialize them, and add them to the cluster. The desiredNode set by this API can only be larger than the current size, not smaller; if you want to.... Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded. (App-only)
+? |-
+  更新DesiredSize信息
+
+  更新NodeGroup中autoscaling信息的DesiredSize节点数，主要是修正数据不一致情况。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。（应用态）
+: |-
+  Update DesiredSize
+
+  Update the DesiredSize node count in the autoscaling information of a NodeGroup, mainly to fix data inconsistencies. Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded. (App-only)
+? |-
+  更新NodeGroup
+
+  更新NodeGroup信息。
+: |-
+  Update a NodeGroup
+
+  Update NodeGroup information.
+? |-
+  更新minSize/maxSize信息
+
+  更新NodeGroup中autoscaling信息的最大最小限额，主要是协调多nodeGroup资源。
+: |-
+  Update minSize/maxSize
+
+  Update the maximum and minimum limits in the autoscaling information of a NodeGroup, mainly to coordinate resources across multiple nodeGroups.
+更新云账号: Update a cloud account
+更新人: Updater
+更新共享集群命名空间 ITSM 回调（应用态）: ITSM callback for updating a shared cluster namespace (app-only)
+更新其他配额: Update other quotas
+更新变量: Update a variable
+更新命名空间: Update a namespace
+更新命名空间的所有变量值: Update all variable values of a namespace
+更新命名空间（应用态）: Update a namespace (app-only)
+更新所有集群的变量值: Update variable values of all clusters
+更新日志采集规则: Update a log collection rule
+更新模板文件元数据: Update template file metadata
+更新模板文件文件夹: Update a template file folder
+更新用户 token: Update a user token
+更新者: Updater
+更新节点所属的clusterID: Update the clusterID that the node belongs to
+更新节点标签: Update node labels
+更新节点污点: Update node taints
+更新节点注解: Update node annotations
+更新节点组描述信息: Update the description of a node group
+更新视图配置: Update a view configuration
+? |-
+  更新配额
+
+  更新虚拟集群配额。
+: |-
+  Update quota
+
+  Update the quota of a virtual cluster.
+? |-
+  更新配额
+
+  更新虚拟集群配额。（应用态）
+: |-
+  Update quota
+
+  Update the quota of a virtual cluster. (App-only)
+更新集群master和node的转移模块信息: Update the transfer modules of cluster master and node machines
+更新集群创建时间,格式为(time.Now().Format(time.RFC3339)): Update the cluster creation time, in the format time.Now().Format(time.RFC3339)
+更新集群的所有变量值: Update all variable values of a cluster
+更新集群组件: Update a cluster add-on
+? |-
+  更新项目
+
+  更新项目信息。
+: |-
+  Update a project
+
+  Update project information.
+? |-
+  更新项目
+
+  更新项目信息（v2）。适用于需要执行写操作或修改项目资源的场景。需提供项目 ID 与请求体。返回结果可用于判断操作是否成功。
+: |-
+  Update a project
+
+  Update project information (v2). Suitable for scenarios that need to perform write operations or modify project resources. The project ID and request body must be provided. The result can be used to determine whether the operation succeeded.
+更新项目所有命名空间的变量值: Update variable values of all namespaces in a project
+? |-
+  更新项目节点模版信息
+
+  更新节点模版信息。
+: |-
+  Update a project node template
+
+  Update node template information.
+? |-
+  更新项目资源quota
+
+  更新项目quota信息
+: |-
+  Update project resource quota
+
+  Update project quota information
+? |-
+  更新项目资源quota
+
+  更新项目quota信息（应用态）
+: |-
+  Update project resource quota
+
+  Update project quota information (app-only)
+期望NodeGroup节点数: Desired number of NodeGroup nodes
+期望节点数: Desired number of nodes
+机型: Instance type
+机型CPU信息，与机型instanceType互斥，比instanceType优先级高: CPU of the instance type; mutually exclusive with instanceType and takes higher priority
+机型GPU信息，与机型instanceType互斥，比instanceType优先级高，可以会为0: GPU of the instance type; mutually exclusive with instanceType and takes higher priority; may be 0
+机型Mem信息，与机型instanceType互斥，比instanceType优先级高: Memory of the instance type; mutually exclusive with instanceType and takes higher priority
+机型cpu信息，与机型instanceType互斥，比instanceType优先级高: CPU of the instance type; mutually exclusive with instanceType and takes higher priority
+机型gpu信息，与机型instanceType互斥，比instanceType优先级高，可以会为0: GPU of the instance type; mutually exclusive with instanceType and takes higher priority; may be 0
+机型mem信息，与机型instanceType互斥，比instanceType优先级高: Memory of the instance type; mutually exclusive with instanceType and takes higher priority
+机型信息: Instance type information
+机型信息字符串，若配置CPU和内存，该值不强制，默认自行向上就近匹配机型信息: Instance type string; not required if CPU and memory are configured, in which case the nearest larger instance type is matched by default
+机型已使用的配额: Used quota of the instance type
+机型申请的配额: Requested quota of the instance type
+机型计费模型，POSTPAID_BY_HOUR按小时后付费，SPOTPAID竞价付费，PREPAID包年包月。如不设置，BCS暂时默认提供包年包月的类型: 'Billing mode of the instance type: POSTPAID_BY_HOUR (pay-as-you-go by hour), SPOTPAID (spot), PREPAID (monthly/yearly subscription). If not set, BCS currently uses monthly/yearly subscription by default'
+机型计费模型，tencentCloud包含POSTPAID_BY_HOUR按小时后付费，SPOTPAID竞价付费，PREPAID包年包月。aws包含ON_DEMAND按需付费,SPOT竞价付费。如不设置，BCS暂时默认提供包年包月的类型: 'Billing mode of the instance type: for tencentCloud, POSTPAID_BY_HOUR (pay-as-you-go by hour), SPOTPAID (spot), PREPAID (monthly/yearly subscription); for aws, ON_DEMAND (on-demand), SPOT (spot). If not set, BCS currently uses monthly/yearly subscription by default'
+权限中心拉取项目接口（应用态）: API for the IAM permission center to pull projects (app-only)
+权限中心操作 ID: IAM permission center action ID
+? |-
+  查询 Cloud VPC 列表
+
+  根据云厂商、地域、VPC ID、网络类型和业务 ID 过滤 cluster-manager 中登记的 Cloud VPC 列表，某项条件为空时忽略该条件，所有条件都为空时返回全部记录。 无路径参数，过滤条件均通过查询参数传入。
+: |-
+  List cloud VPCs
+
+  Filter the cloud VPCs registered in cluster-manager by cloud provider, region, VPC ID, network type, and business ID. Empty conditions are ignored; all records are returned when all conditions are empty. There are no path parameters; all filter conditions are passed as query parameters.
+查询 Pod LimitRange: Get Pod LimitRanges
+查询 Pod 的容器列表: List the containers of a pod
+? |-
+  查询 Release 关联 Pod 列表
+
+  查询指定 Helm Release 下所有关联 Pod 的信息，支持根据时间戳过滤。 适用于需要检查 Release 部署后 Pod 运行状态或定位 Pod 异常的场景。 需要提供项目编码、集群 ID、命名空间和 Release 名称，可通过 after 参数只返回指定时间后创建的 Pod。 返回 Pod 列表，包含 Pod 名称、状态及所在节点等信息。
+: |-
+  List pods of a release
+
+  Query information about all pods associated with the specified Helm release, with optional filtering by timestamp. Suitable for checking pod status after a release is deployed or locating abnormal pods. The project code, cluster ID, namespace, and release name must be provided; use the after parameter to return only pods created after the specified time. Returns the list of pods, including pod name, status, and node.
+? |-
+  查询 Release 扩展资源信息
+
+  查询指定 Helm Release 的扩展资源信息，包括 Ingress、Service、Secret 等关联资源。 适用于需要了解 Release 对外暴露的服务入口或敏感配置的场景。 需要提供项目编码、集群 ID、命名空间和 Release 名称。 返回扩展资源的详细配置，可用于网络访问排查。
+: |-
+  Get extended resources of a release
+
+  Query the extended resources of the specified Helm release, including associated resources such as Ingress, Service, and Secret. Suitable for understanding the service entry points or sensitive configurations exposed by a release. The project code, cluster ID, namespace, and release name must be provided. Returns detailed configurations of the extended resources, which can be used to troubleshoot network access.
+? |-
+  查询 Release 资源部署状态
+
+  查询指定 Helm Release 下所有 Kubernetes 资源的部署状态，Workload 类资源额外返回 Pod 运行状态。 适用于需要快速了解 Release 整体健康情况或定位某类资源未就绪问题的场景。 需要提供项目编码、集群 ID、命名空间和 Release 名称。 返回资源列表，每条记录包含资源类型、名称和当前状态。
+: |-
+  Get resource deployment status of a release
+
+  Query the deployment status of all Kubernetes resources in the specified Helm release; workload resources additionally return pod status. Suitable for quickly checking the overall health of a release or locating resources that are not ready. The project code, cluster ID, namespace, and release name must be provided. Returns the list of resources, each with resource type, name, and current status.
+查询 ServiceMonitor 详情: Get ServiceMonitor details
+查询 release 详细信息: Get release details
+查询BCS平台内置的模板变量: List built-in template variables of the BCS platform
+查询Cloud region列表: List cloud regions
+查询Cloud 账号列表: List cloud accounts
+查询ClusterAutoScalingOption: Get ClusterAutoScalingOption
+查询Cluster下所有master节点列表: List all master nodes of a cluster
+查询Node列表（POST）: List nodes (POST)
+查询Node机型: List node instance types
+查询Node的运行时列表: List node runtimes
+查询awsCloud service role列表: List AWS cloud service roles
+查询cloud地域可用区列表: List zones of a cloud region
+查询cloud地域集群列表: List clusters in a cloud region
+查询labels（应用态）: Query labels (app-only)
+查询label对应的values（应用态）: Query values of a label (app-only)
+查询resource groups列表: List resource groups
+查询series（应用态）: Query series (app-only)
+查询vpc cidr列表: List VPC CIDRs
+查询vpc子网列表: List VPC subnets
+? |-
+  查询业务下集群列表
+
+  查询指定 CMDB 业务下所有集群的列表，包含集群 ID、名称和状态信息。 适用于需要根据业务 ID 查找对应集群或枚举业务管理的集群的场景。 需要提供 businessID（路径参数），可选填 operator 查询特定操作者的集群。 返回集群列表，每条包含 clusterID、名称、类型和当前状态。
+: |-
+  List clusters of a business
+
+  Query all clusters of the specified CMDB business, including cluster ID, name, and status. Suitable for finding clusters by business ID or enumerating the clusters managed by a business. businessID (path parameter) is required; operator is optional for querying the clusters of a specific operator. Returns the list of clusters, each with clusterID, name, type, and current status.
+? |-
+  查询业务下集群列表
+
+  查询指定 CMDB 业务下所有集群的列表，包含集群 ID、名称和状态信息。 适用于需要根据业务 ID 查找对应集群或枚举业务管理的集群的场景。 需要提供 businessID（路径参数），可选填 operator 查询特定操作者的集群。 返回集群列表，每条包含 clusterID、名称、类型和当前状态。（应用态）
+: |-
+  List clusters of a business
+
+  Query all clusters of the specified CMDB business, including cluster ID, name, and status. Suitable for finding clusters by business ID or enumerating the clusters managed by a business. businessID (path parameter) is required; operator is optional for querying the clusters of a specific operator. Returns the list of clusters, each with clusterID, name, type, and current status. (App-only)
+查询业务主机模块拓扑: Get the host module topology of a business
+查询云共享带宽包: List cloud shared bandwidth packages
+查询云区域列表: List cloud areas
+? |-
+  查询云厂商 VPC 列表（V1）
+
+  查询指定云厂商地域下所有可用 VPC 的列表，包含 VPC ID 和网络配置。 适用于需要为新建集群选择 VPC 或列举可用网络环境的场景。 需要提供 cloudID 路径参数，可选填地域 ID 和账号参数。 返回 VPC 列表，包含 vpcID、名称、CIDR 和可用区信息。
+: |-
+  List cloud provider VPCs (V1)
+
+  Query all available VPCs in the specified cloud provider region, including VPC ID and network configuration. Suitable for choosing a VPC for a new cluster or listing available network environments. The cloudID path parameter is required; region ID and account parameters are optional. Returns the list of VPCs, including vpcID, name, CIDR, and zone information.
+? |-
+  查询云厂商列表
+
+  查询平台中所有已配置的云厂商（Cloud）列表，支持按云厂商 ID、名称等条件过滤。 适用于需要了解平台支持哪些云厂商或查找特定云厂商配置的场景。 各查询条件可单独使用或组合；所有条件为空时返回所有云厂商。 返回云厂商列表，包含 cloudID、名称、提供商类型和配置信息。
+: |-
+  List cloud providers
+
+  Query all cloud providers (Cloud) configured on the platform, with optional filtering by cloud provider ID, name, and so on. Suitable for finding out which cloud providers the platform supports or looking up a specific cloud provider configuration. The query conditions can be used alone or combined; all cloud providers are returned when all conditions are empty. Returns the list of cloud providers, including cloudID, name, provider type, and configuration.
+? |-
+  查询云厂商地域列表
+
+  查询指定云厂商下所有可用地域（Region）的列表。 适用于需要了解某个云厂商支持哪些地域或选择集群部署地域的场景。 需要提供 cloudID 路径参数，可选填认证账号相关参数。 返回地域列表，包含地域 ID、名称和支持的可用区信息。
+: |-
+  List cloud provider regions
+
+  Query all available regions of the specified cloud provider. Suitable for finding out which regions a cloud provider supports or choosing a region to deploy a cluster. The cloudID path parameter is required; authentication account parameters are optional. Returns the list of regions, including region ID, name, and supported zones.
+? |-
+  查询云厂商详情
+
+  查询指定云厂商（Cloud）的完整配置信息，包括认证配置和区域信息。 适用于需要了解某个云厂商的具体参数配置或验证云厂商是否正确配置的场景。 需要提供 cloudID 路径参数。 返回云厂商的完整配置，包含 provider、region、认证相关字段。
+: |-
+  Get cloud provider details
+
+  Query the complete configuration of the specified cloud provider (Cloud), including authentication configuration and region information. Suitable for checking the parameters of a cloud provider or verifying that it is configured correctly. The cloudID path parameter is required. Returns the complete configuration of the cloud provider, including provider, region, and authentication fields.
+查询云组件参数: Get cloud add-on parameters
+查询云账号类型: List cloud account types
+? |-
+  查询任务列表
+
+  查询平台操作任务的列表，包含集群创建、节点添加等异步任务的状态信息。 适用于需要跟踪某个操作（如集群创建）的执行进度或查看历史任务的场景。 可通过 clusterID、taskType 等过滤条件筛选特定任务。 返回任务列表，每条包含 taskID、类型、状态和步骤执行详情。
+: |-
+  List tasks
+
+  Query the list of platform operation tasks, including the status of asynchronous tasks such as cluster creation and node addition. Suitable for tracking the progress of an operation (such as cluster creation) or viewing historical tasks. Tasks can be filtered by conditions such as clusterID and taskType. Returns the list of tasks, each with taskID, type, status, and step execution details.
+? |-
+  查询任务列表
+
+  查询平台操作任务的列表，包含集群创建、节点添加等异步任务的状态信息。 适用于需要跟踪某个操作（如集群创建）的执行进度或查看历史任务的场景。 可通过 clusterID、taskType 等过滤条件筛选特定任务。 返回任务列表，每条包含 taskID、类型、状态和步骤执行详情。（应用态）
+: |-
+  List tasks
+
+  Query the list of platform operation tasks, including the status of asynchronous tasks such as cluster creation and node addition. Suitable for tracking the progress of an operation (such as cluster creation) or viewing historical tasks. Tasks can be filtered by conditions such as clusterID and taskType. Returns the list of tasks, each with taskID, type, status, and step execution details. (App-only)
+查询任务记录列表: List task records
+? |-
+  查询任务详情
+
+  查询指定操作任务的完整执行详情，包括每个步骤的状态、日志和错误信息。 适用于需要了解某个异步任务（如集群创建）当前执行到哪一步或排查任务失败原因的场景。 需要提供 taskID 路径参数。 返回任务的所有步骤列表，包含每步的名称、状态、开始/结束时间和错误消息。
+: |-
+  Get task details
+
+  Query the complete execution details of the specified task, including the status, logs, and errors of each step. Suitable for finding out which step an asynchronous task (such as cluster creation) has reached or troubleshooting task failures. The taskID path parameter is required. Returns all steps of the task, including the name, status, start/end time, and error message of each step.
+? |-
+  查询任务详情
+
+  查询指定操作任务的完整执行详情，包括每个步骤的状态、日志和错误信息。 适用于需要了解某个异步任务（如集群创建）当前执行到哪一步或排查任务失败原因的场景。 需要提供 taskID 路径参数。 返回任务的所有步骤列表，包含每步的名称、状态、开始/结束时间和错误消息。（应用态）
+: |-
+  Get task details
+
+  Query the complete execution details of the specified task, including the status, logs, and errors of each step. Suitable for finding out which step an asynchronous task (such as cluster creation) has reached or troubleshooting task failures. The taskID path parameter is required. Returns all steps of the task, including the name, status, start/end time, and error message of each step. (App-only)
+查询全量项目；查询有权限的项目时，返回所有项目及权限信息: Query all projects; when querying authorized projects, all projects and their permissions are returned
+查询共享集群列表: List shared clusters
+? |-
+  查询单个命名空间详情
+
+  查询指定集群下某个命名空间的详细信息，包括资源配额、标签、注解和变量配置。 适用于需要确认命名空间当前配额使用情况或查看命名空间元数据的场景。 需要提供项目英文编码、集群 ID 和命名空间名称三个路径参数。 返回命名空间配额（quota/used）、CPU 和内存使用率以及标签注解信息。
+: |-
+  Get namespace details
+
+  Query the details of a namespace in the specified cluster, including resource quota, labels, annotations, and variable configuration. Suitable for checking the current quota usage of a namespace or viewing its metadata. Three path parameters are required: project code, cluster ID, and namespace name. Returns the namespace quota (quota/used), CPU and memory usage, and labels and annotations.
+? |-
+  查询原生 K8s 命名空间内容
+
+  查询指定集群的原生 Kubernetes 命名空间完整内容（Namespace 资源对象）。 适用于需要获取原始 Namespace YAML/JSON 配置或查看 K8s 原生元数据的场景。 需要提供项目 ID 或项目编码（projectIDOrCode）和集群 ID 两个路径参数。 返回原生 Kubernetes Namespace 对象列表，包含 metadata、spec 和 status 完整字段。（应用态）
+: |-
+  Get native K8s namespaces
+
+  Query the complete native Kubernetes namespaces (Namespace resource objects) of the specified cluster. Suitable for obtaining the raw Namespace YAML/JSON configuration or viewing native K8s metadata. Two path parameters are required: project ID or project code (projectIDOrCode) and cluster ID. Returns the list of native Kubernetes Namespace objects with complete metadata, spec, and status fields. (App-only)
+查询多个集群的元数据信息: Get metadata of multiple clusters
+查询安全组列表: List security groups
+查询容器日志: Query container logs
+查询密钥对列表: List key pairs
+查询当前用户信息: Get current user information
+查询所属的项目英文名: Get the code of the project it belongs to
+查询所有项目（应用态）: List all projects (app-only)
+查询指定集群的chart release manifest: Get the chart release manifest of the specified cluster
+查询操作日志列表: List activity logs
+查询操作记录的资源类型: List resource types of activity logs
+查询日志存储集群: List log storage clusters
+查询日志检索入口: Get the log search entry
+查询日志采集规则列表: List log collection rules
+查询日志采集规则详情: Get log collection rule details
+查询时间段的时序数据（应用态）: Query time series data over a time range (app-only)
+查询时间，RFC3339 或 Unix 秒级时间戳，默认当前时间: Query time, RFC3339 or Unix timestamp in seconds, defaults to the current time
+查询最新的时序数据（应用态）: Query the latest time series data (app-only)
+查询标准运维任务的模板列表: List Standard Operations (SOPS) task templates
+查询模板文件: Query template files
+查询模板文件文件夹: List template file folders
+查询模板文件版本列表: List template file versions
+查询模板文件详情: Get template file details
+查询步长，如 30s 或秒数: Query step, such as 30s or a number of seconds
+查询用户有权限的项目: List projects the user has permission for
+查询用户权限: Query user permissions
+查询用户的 BCS API token 列表: List the user's BCS API tokens
+查询磁盘类型: List disk types
+? |-
+  查询节点组内节点列表
+
+  查询指定节点组（NodeGroup）内所有节点的列表，包含节点 IP 和当前状态。 适用于需要了解某个节点组实际包含哪些节点实例的场景。 需要提供 nodeGroupID 路径参数。 返回节点列表，包含 IP、状态和实例 ID 等信息。
+: |-
+  List nodes in a node group
+
+  Query all nodes in the specified node group (NodeGroup), including node IP and current status. Suitable for finding out which node instances a node group actually contains. The nodeGroupID path parameter is required. Returns the list of nodes, including IP, status, and instance ID.
+? |-
+  查询节点组内节点列表 V2
+
+  查询指定节点组（NodeGroup）内所有节点的详细信息（V2 版本，返回字段更丰富）。 适用于需要了解节点组内节点实例的详细配置和状态的场景。 需要提供 nodeGroupID 路径参数。 返回节点列表，包含 IP、状态、实例类型和资源配置等详细信息。
+: |-
+  List nodes in a node group V2
+
+  Query detailed information about all nodes in the specified node group (NodeGroup) (V2, with more fields). Suitable for checking the detailed configuration and status of node instances in a node group. The nodeGroupID path parameter is required. Returns the list of nodes, including IP, status, instance type, and resource configuration.
+? |-
+  查询节点组详情
+
+  查询指定集群内某个节点组（NodeGroup）的完整配置，包括扩缩容策略和实例模板。 适用于需要了解节点组的自动扩缩参数或实例配置的场景。 需要提供 nodeGroupID 路径参数。 返回节点组的完整配置，包含扩缩容策略、实例类型和当前节点列表。
+: |-
+  Get node group details
+
+  Query the complete configuration of a node group (NodeGroup) in the specified cluster, including the scaling policy and instance template. Suitable for checking the autoscaling parameters or instance configuration of a node group. The nodeGroupID path parameter is required. Returns the complete configuration of the node group, including the scaling policy, instance type, and current node list.
+查询资源模型详情: Get resource model details
+查询超时，如 30s: Query timeout, such as 30s
+? |-
+  查询集群 Release 列表 V2
+
+  分页查询指定集群下所有 Helm Release 的概要信息（V2 版本），支持按命名空间和 Release 名称过滤。 功能与 V1 版本相同，但返回格式有所增强，建议优先使用此版本。 需要提供项目编码和集群 ID，可选填命名空间、名称、分页参数进行过滤。 返回分页的 Release 列表，每条包含 Release 名称、状态、Chart 版本和更新时间。（应用态）
+: |-
+  List cluster releases V2
+
+  Query summaries of all Helm releases in the specified cluster with pagination (V2), with optional filtering by namespace and release name. Same functionality as V1 but with an enhanced response format; this version is recommended. The project code and cluster ID are required; namespace, name, and pagination parameters are optional for filtering. Returns a paginated list of releases, each with release name, status, chart version, and update time. (App-only)
+查询集群 ServiceMonitor 列表: List ServiceMonitors of a cluster
+查询集群事件: Query cluster events
+查询集群事件 DataID: Get the DataID of cluster events
+查询集群事件（POST 传参）: Query cluster events (parameters passed via POST)
+? |-
+  查询集群共享项目信息
+
+  查询指定集群的共享配置信息，包括共享给哪些项目使用。 适用于需要了解某个集群的共享状态或查看有哪些项目在使用该集群的场景。 需要提供 clusterID 路径参数。 返回共享项目列表，包含项目 ID 和共享权限配置。
+: |-
+  Get the projects a cluster is shared with
+
+  Query the sharing configuration of the specified cluster, including which projects it is shared with. Suitable for checking the sharing status of a cluster or seeing which projects use it. The clusterID path parameter is required. Returns the list of shared projects, including project ID and sharing permission configuration.
+? |-
+  查询集群命名空间列表
+
+  查询指定项目下某个集群内所有已创建的命名空间，包含配额使用情况和标签信息。 适用于需要枚举集群内所有可用命名空间或查找特定命名空间的场景。 需要提供项目英文编码（projectCode）和集群 ID（clusterID），两者均为路径参数。 返回命名空间列表，每条包含名称、状态、资源配额和使用率等详情。
+: |-
+  List namespaces of a cluster
+
+  Query all namespaces created in a cluster of the specified project, including quota usage and labels. Suitable for enumerating all available namespaces in a cluster or finding a specific namespace. The project code (projectCode) and cluster ID (clusterID) are required, both as path parameters. Returns the list of namespaces, each with name, status, resource quota, and usage.
+? |-
+  查询集群所有节点列表
+
+  查询指定集群内所有节点的基本信息列表，包含节点 IP 和状态。 适用于需要快速枚举集群节点 IP 列表或统计节点数量的场景。 需要提供 clusterID 路径参数，可选填额外过滤条件。 返回所有节点的 IP、状态和所在可用区信息。
+: |-
+  List all nodes of a cluster
+
+  Query basic information about all nodes in the specified cluster, including node IP and status. Suitable for quickly enumerating the node IPs of a cluster or counting nodes. The clusterID path parameter is required; additional filter conditions are optional. Returns the IP, status, and zone of all nodes.
+? |-
+  查询集群节点组列表
+
+  查询指定集群下所有节点组（NodeGroup）的列表，包含每个节点组的配置和当前副本数。 适用于需要了解集群节点自动扩缩容配置或查找特定节点组的场景。 需要提供 clusterID 路径参数。 返回节点组列表，包含名称、最小/最大节点数、当前节点数和实例类型。
+: |-
+  List node groups of a cluster
+
+  Query all node groups (NodeGroup) of the specified cluster, including the configuration and current replica count of each node group. Suitable for checking the node autoscaling configuration of a cluster or finding a specific node group. The clusterID path parameter is required. Returns the list of node groups, including name, minimum/maximum node count, current node count, and instance type.
+? |-
+  查询集群节点详情列表
+
+  查询指定集群内所有节点的详细信息，包含节点 IP、状态、标签和节点组归属。 适用于需要了解集群节点拓扑或按节点组筛选节点的场景。 需要提供 clusterID 路径参数，可选填额外过滤条件。 返回节点列表，包含 IP、状态、所属节点组和标签信息。
+: |-
+  List node details of a cluster
+
+  Query detailed information about all nodes in the specified cluster, including node IP, status, labels, and node group. Suitable for understanding the node topology of a cluster or filtering nodes by node group. The clusterID path parameter is required; additional filter conditions are optional. Returns the list of nodes, including IP, status, node group, and labels.
+查询项目下的具体节点模版详情: Get details of a node template in a project
+查询项目下的集群列表: List clusters of a project
+查询项目下的集群列表（应用态）: List clusters of a project (app-only)
+? |-
+  查询项目关联业务信息
+
+  查询指定项目关联的 CMDB 业务信息，包括业务 ID、业务名称和运维人员列表。 适用于需要了解项目对应的 CMDB 业务归属或联系运维人员的场景。 需要提供项目英文编码（projectCode），该参数为非 32 位字符的英文编码，与 projectID 不同。 返回业务 ID（businessID）、业务名称和运维负责人列表。
+: |-
+  Get the business associated with a project
+
+  Query the CMDB business associated with the specified project, including business ID, business name, and the list of maintainers. Suitable for finding out which CMDB business a project belongs to or contacting the maintainers. The project code (projectCode) is required; it is a code that is not a 32-character string and differs from projectID. Returns the business ID (businessID), business name, and list of maintainers.
+查询项目资源quota列表: List project resource quotas
+查询项目配额使用情况: Get project quota usage
+标记该集群是否是混部集群: Whether the cluster is a co-located (mixed deployment) cluster
+标记该集群是否是混部集群, 默认是false: Whether the cluster is a co-located (mixed deployment) cluster, default false
+根据IP/IPv6/主机名等信息获取主机列表: Get hosts by IP/IPv6/hostname and other information
+根据主机IDs获取机器详情信息: Get machine details by host IDs
+? 根据云厂商、地域、云账号和镜像提供方等筛选条件查询节点可用的操作系统镜像列表。 适用于创建集群、扩容节点或配置节点模板前选择可用节点镜像的场景。 需要提供 cloudID 路径参数，可选填 region、accountID、provider、projectID、clusterID 等过滤条件。 返回镜像列表，包含镜像 ID、别名、CPU 架构、操作系统名称、状态和关联集群信息。
+: Query the OS images available for nodes, filtered by cloud provider, region, cloud account, image provider, and so on. Suitable for choosing a node image before creating a cluster, scaling up nodes, or configuring a node template. The cloudID path parameter is required; filter conditions such as region, accountID, provider, projectID, and clusterID are optional. Returns the list of images, including image ID, alias, CPU architecture, OS name, status, and associated clusters.
+? 根据查询条件过滤指定项目下的节点模板列表，条件为空时默认返回该项目下所有节点模板。 适用于查找可复用的节点初始化配置，或根据节点模板 ID 定位模板信息的场景。 需要提供 projectID 路径参数，可选填 nodeTemplateID 精确过滤。 返回节点模板列表，包含模板名称、操作系统、标签、污点、脚本、运行时和镜像配置等信息。
+: Filter the node templates of the specified project by query conditions; all node templates of the project are returned when the conditions are empty. Suitable for finding reusable node initialization configurations or locating a template by node template ID. The projectID path parameter is required; nodeTemplateID is optional for exact filtering. Returns the list of node templates, including template name, OS, labels, taints, scripts, runtime, and image configuration.
+检查云账号可用性: Check cloud account availability
+检测项目活跃度（应用态）: Check project activity (app-only)
+模板 ID: Template ID
+模板文件元数据 ID: Template file metadata ID
+模板文件变量值: Template file variable values
+模板文件名称: Template file name
+模板文件夹 ID: Template folder ID
+模板文件夹名称: Template folder name
+模板文件夹标签，可重复传入: Template folder tags, can be specified multiple times
+模板文件文件夹 ID: Template file folder ID
+模板文件版本: Template file version
+模板文件版本 ID 列表: List of template file version IDs
+模板文件部署: Deploy template files
+模板配置 ID: Template configuration ID
+模板配置类型，如：cloud/cluster/nodegroup: Template configuration type, such as cloud/cluster/nodegroup
+模板集 values 内容: Values content of the template set
+步骤名: Step name
+每个节点的最大Pod数量: Maximum number of pods per node
+每页数量: Number of items per page
+每页数量；查询有权限的项目时仅 all=true 生效: Number of items per page; only takes effect with all=true when querying authorized projects
+污点 Key: Taint key
+污点 Value: Taint value
+污点效果，(NoSchedule, PreferNoSchedule, NoExecute): Taint effect (NoSchedule, PreferNoSchedule, NoExecute)
+版本: Version
+版本号: Version number
+特性实现模式: Feature implementation mode
+状态过滤条件: Status filter
+环境: Environment
+用户名，仅允许查询当前认证用户自己的 token: Username; only the tokens of the currently authenticated user can be queried
+用户手动下架CA节点时，当失败时候支持用户跳过；自动下架时, 自动跳过失败步骤: When a user removes CA nodes manually, failed steps can be skipped by the user; when removed automatically, failed steps are skipped automatically
+用户设置访问端点域名: Access endpoint domain name set by the user
+申请vpc-cni网络subnet时region下的可用区: Zone in the region when applying for VPC-CNI subnets
+申请vpc-cni网络subnet时的IP个数: Number of IPs when applying for VPC-CNI subnets
+申请vpc-cni网络subnet时的网络掩码大小: Netmask size when applying for VPC-CNI subnets
+申请实例数量: Number of instances to apply for
+申请容器 webconsole session_id: Apply for a container web console session_id
+目标名称（仓库、Chart、Release 或集群组件，取决于接口路径）: Target name (repository, chart, release, or cluster add-on, depending on the API path)
+目标命名空间: Target namespace
+目标集群 ID: Target cluster ID
+直接使用已存在子网IDs: Use existing subnet IDs directly
+私有网络ID: VPC ID
+空闲超时（分钟），0 或未设置时使用服务默认值: Idle timeout (minutes); the service default is used when 0 or not set
+筛选该时间戳之后的 Pod，Unix 时间戳（秒）: Return pods created after this timestamp, Unix timestamp (seconds)
+组件 ID: Add-on ID
+组件名称: Add-on name
+组件版本: Add-on version
+经过 Base64 编码后的自定义数据，最大长度不超过16KB。: Base64-encoded custom data, no longer than 16 KB.
+结束时间，RFC3339 或 Unix 秒级时间戳: End time, RFC3339 or Unix timestamp in seconds
+结束时间，Unix 秒级时间戳: End time, Unix timestamp in seconds
+缩容失败时是否允许跳过流程, 默认不允许跳过: Whether the flow can be skipped when scale-down fails, not allowed by default
+缩容节点CC业务ID, 默认是集群所属业务ID: CC business ID of the scaled-down nodes, defaults to the business ID of the cluster
+缩容节点前置脚本, base64编码的用户脚本.: 'Pre-script for scaling down nodes: base64-encoded user script.'
+缩容节点后置脚本, base64编码的用户脚本.: 'Post-script for scaling down nodes: base64-encoded user script.'
+? |-
+  缩容项目资源quota
+
+  缩容项目quota
+: |-
+  Scale down project resource quota
+
+  Scale down a project quota
+? |-
+  缩容项目资源quota
+
+  缩容项目quota（应用态）
+: |-
+  Scale down project resource quota
+
+  Scale down a project quota (app-only)
+网络标记，标记代表应用于每个节点的防火墙规则: Network tags, representing the firewall rules applied to each node
+网络类型: Network type
+? 网络计费类型。BANDWIDTH_PREPAID：预付费按带宽结算，TRAFFIC_POSTPAID_BY_HOUR：流量按小时后付费，BANDWIDTH_POSTPAID_BY_HOUR：带宽按小时后付费，BANDWIDTH_PACKAGE：带宽包用户
+: 'Network billing type. BANDWIDTH_PREPAID: prepaid by bandwidth; TRAFFIC_POSTPAID_BY_HOUR: pay-as-you-go by traffic per hour; BANDWIDTH_POSTPAID_BY_HOUR: pay-as-you-go by bandwidth per hour; BANDWIDTH_PACKAGE: bandwidth package users'
+自动分配cidr步长设置(默认是生产环境4096、其他环境2048): CIDR step for automatic allocation (default 4096 in production and 2048 in other environments)
+? 自动续费标识。取值范围：NOTIFY_AND_AUTO_RENEW：通知过期且自动续费; NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费;DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费. 默认取值：NOTIFY_AND_MANUAL_RENEW。若该参数指定为NOTIFY_AND_AUTO_RENEW，在账户余额充足的情况下，实例到期后将按月自动续费。
+: 'Auto-renewal flag. Valid values: NOTIFY_AND_AUTO_RENEW: notify on expiration and renew automatically; NOTIFY_AND_MANUAL_RENEW: notify on expiration without automatic renewal; DISABLE_NOTIFY_AND_MANUAL_RENEW: no notification and no automatic renewal. Default: NOTIFY_AND_MANUAL_RENEW. If set to NOTIFY_AND_AUTO_RENEW, the instance is renewed monthly after it expires as long as the account balance is sufficient.'
+自定义 WebConsole 启动命令: Custom WebConsole startup command
+自定义GPU驱动地址链接: Custom GPU driver download link
+自定义资源名称: Custom resource name
+自定义资源扩缩容（仅 GameDeployment, GameStatefulSet 可用）: Scale a custom resource (only available for GameDeployment and GameStatefulSet)
+自建集群是否开启高可用: Whether high availability is enabled for the self-built cluster
+节点 CPU 使用率: Node CPU usage
+节点 CPU 装箱率: Node CPU packing rate
+节点IP: Node IP
+? |-
+  节点pod迁移,将节点上的 Pod 驱逐
+
+  节点pod迁移。
+: |-
+  Migrate pods off a node by draining the pods on it
+
+  Migrate the pods on a node.
+节点上最大Pod数量: Maximum number of pods on a node
+? |-
+  节点上的 Pod 驱逐前风险检查
+
+  节点pod驱逐前风险检查。
+: |-
+  Check risks before draining pods on a node
+
+  Check risks before draining the pods on a node.
+? |-
+  节点不可调度态
+
+  节点设置不可调度状态。
+: |-
+  Cordon nodes
+
+  Set nodes to unschedulable.
+节点公网ip前缀ID: Public IP prefix ID of the node
+节点内存使用率: Node memory usage
+节点内存装箱率: Node memory packing rate
+节点内网 IP: Node internal IP
+节点内网IP: Node internal IP
+节点内网IP列表: List of node internal IPs
+节点内网IP列表，和节点名称列表二选一，优先节点名称列表: List of node internal IPs; use either this or the list of node names, and the list of node names takes priority
+节点列表: List of nodes
+? |-
+  节点可调度态
+
+  节点设置可调度状态。
+: |-
+  Uncordon nodes
+
+  Set nodes to schedulable.
+节点名称: Node name
+节点名称列表，和节点内网IP列表二选一，优先节点名称列表: List of node names; use either this or the list of node internal IPs, and the list of node names takes priority
+节点基本信息: Basic node information
+节点密码是否展示，默认不展示: Whether to show the node password, hidden by default
+节点指标概览: Node metric overview
+节点数据盘信息(包含磁盘挂载信息以及格式化信息，用户若不需要可自行处理格式化挂载)，无默认设置则不购买: Node data disk information (including disk mount and formatting information; users can format and mount disks themselves if not needed); not purchased if there is no default setting
+? 节点数据盘挂载点, 默认不挂载数据盘。已格式化的 ext3，ext4，xfs 文件系统的数据盘将直接挂载其他文件系统或未格式化的数据盘将自动格式化为ext4 (tlinux系统格式化成xfs)并挂载。无数据盘或有多块数据盘的云主机此设置不生效。BCS默认/data
+: Mount point of the node data disk; data disks are not mounted by default. Data disks already formatted with ext3, ext4, or xfs are mounted directly; data disks with other file systems or unformatted are automatically formatted as ext4 (xfs on tlinux) and mounted. This setting does not take effect for cloud servers with no data disk or multiple data disks. BCS default /data
+节点模板 ID: Node template ID
+节点模板ID: Node template ID
+节点模板名称: Node template name
+节点模板描述信息: Node template description
+节点模版, 主要用于对kubernetes集群节点的通用特性设置: Node template, mainly used to set common properties of Kubernetes cluster nodes
+节点模版ID: Node template ID
+节点模版OS: Node template OS
+节点模版名称: Node template name
+节点模版镜像信息: Node template image information
+节点池 ID: Node pool ID
+节点池列表: List of node pools
+节点池名称: Node pool name
+节点池所属 BCS 集群 ID: BCS cluster ID of the node pool
+节点池所属地域: Region of the node pool
+节点池所属项目 ID: Project ID of the node pool
+节点池类型(normal/external)。普通弹性伸缩节点池和第三方弹性伸缩节点池, 即CVM节点或IDC节点: 'Node pool type (normal/external): normal autoscaling node pool or third-party autoscaling node pool, that is, CVM nodes or IDC nodes'
+? |-
+  节点池转换为节点模板
+
+  节点池转换为节点模版详情。（应用态）
+: |-
+  Convert a node pool to a node template
+
+  Convert a node pool to node template details. (App-only)
+节点污点信息: Node taints
+节点目录盘挂载点，BCS默认/data: Mount point of the node directory disk, BCS default /data
+节点磁盘 IO 使用率: Node disk IO usage
+节点磁盘使用率: Node disk usage
+节点组ID: Node group ID
+节点组名称: Node group name
+节点组所关联区域信息: Region associated with the node group
+节点组所关联的集群，该ID为BCS集群ID: Cluster associated with the node group; this is a BCS cluster ID
+节点组状态，可能状态CREATING，RUNNING，DELETING，FALURE，INITIALIZATION，DELETED: Node group status, possible values CREATING, RUNNING, DELETING, FALURE, INITIALIZATION, DELETED
+节点网络发送速率: Node network transmit rate
+节点网络接收速率: Node network receive rate
+节点角色, 取值:MASTER_ETCD, WORKER。MASTER_ETCD只有在创建 INDEPENDENT_CLUSTER 独立集群时需要指定: 'Node role, valid values: MASTER_ETCD, WORKER. MASTER_ETCD only needs to be specified when creating an INDEPENDENT_CLUSTER (standalone cluster)'
+节点运行时为docker时设置信息数据目录，BCS默认设置/data/bcs/service/docker: Data directory when the node runtime is docker, BCS default /data/bcs/service/docker
+节点运行时容器目录，BCS默认设置/data/bcs/service/docker: Container directory of the node runtime, BCS default /data/bcs/service/docker
+节点配置模板ID，自建ID或者云上ID: Node configuration template ID, a self-built ID or a cloud ID
+范围 ID: Scope ID
+范围查询开始时间，RFC3339 或 Unix 秒级时间戳: Start time of the range query, RFC3339 or Unix timestamp in seconds
+范围查询结束时间，RFC3339 或 Unix 秒级时间戳: End time of the range query, RFC3339 or Unix timestamp in seconds
+范围类型: Scope type
+获取 CRD: Get a CRD
+获取 CRD 列表: List CRDs
+获取 ConfigMap: Get a ConfigMap
+获取 ConfigMap 列表: List ConfigMaps
+获取 CronJob: Get a CronJob
+获取 CronJob 列表: List CronJobs
+获取 DaemonSet: Get a DaemonSet
+获取 DaemonSet Revision: Get DaemonSet revisions
+获取 DaemonSet revision差异信息: Get the diff of DaemonSet revisions
+获取 DaemonSet 列表: List DaemonSets
+获取 Deployment: Get a Deployment
+获取 Deployment Revision: Get Deployment revisions
+获取 Deployment 列表: List Deployments
+获取 Endpoints: Get Endpoints
+获取 Endpoints 列表: List Endpoints
+获取 Endpoints 状态: Get Endpoints status
+获取 HPA: Get an HPA
+获取 HPA 列表: List HPAs
+获取 Ingress: Get an Ingress
+获取 Ingress 列表: List Ingresses
+获取 Job: Get a Job
+获取 Job 列表: List Jobs
+获取 K8S 资源模版: Get K8S resource templates
+获取 PersistentVolume 列表: List PersistentVolumes
+获取 PersistentVolumeClaim: Get a PersistentVolumeClaim
+获取 PersistentVolumeClaim 列表: List PersistentVolumeClaims
+获取 PersistentVolumeClaim 被 Pod 挂载的信息: Get the pods that mount a PersistentVolumeClaim
+获取 Pod: Get a Pod
+获取 Pod 关联的 ConfigMap: Get ConfigMaps associated with a pod
+获取 Pod 关联的 PVC: Get PVCs associated with a pod
+获取 Pod 关联的 Secret: Get Secrets associated with a pod
+获取 Pod 列表: List Pods
+获取 Pod 包含的容器列表: List the containers of a pod
+获取 ReplicasSet 列表: List ReplicaSets
+获取 Secret: Get a Secret
+获取 Secret 列表: List Secrets
+获取 Service: Get a Service
+获取 Service 列表: List Services
+获取 ServiceAccount: Get a ServiceAccount
+获取 ServiceAccount 列表: List ServiceAccounts
+获取 StatefulSet: Get a StatefulSet
+获取 StatefulSet Revision: Get StatefulSet revisions
+获取 StatefulSet revision差异信息: Get the diff of StatefulSet revisions
+获取 StatefulSet 列表: List StatefulSets
+获取 StorageClass 列表: List StorageClasses
+获取 api resources资源对象: Get an API resources object
+获取 bcs 操作记录: Get BCS activity logs
+获取 bcs 操作记录（应用态）: Get BCS activity logs (app-only)
+获取 chart version 详情: Get chart version details
+获取 chart versions 列表: List chart versions
+获取 chart 关联的 releases: Get releases associated with a chart
+获取 chart 详情: Get chart details
+获取 charts 列表: List charts
+获取 release 列表: List releases
+获取 release 历史记录: Get release history
+获取 自定义资源: Get a custom resource
+获取 自定义资源 Revision: Get custom resource revisions
+获取 自定义资源 Revision diff: Get the diff of custom resource revisions
+获取 自定义资源 列表: List custom resources
+获取deployment revision差异信息: Get the diff of Deployment revisions
+? |-
+  获取node信息是否存在bcs集群
+
+  检查节点是否存在bcs集群,防止误回收节点。
+: |-
+  Check whether nodes exist in BCS clusters
+
+  Check whether nodes exist in BCS clusters to prevent recycling nodes by mistake.
+? |-
+  获取node信息是否存在bcs集群
+
+  检查节点是否存在bcs集群,防止误回收节点。（应用态）
+: |-
+  Check whether nodes exist in BCS clusters
+
+  Check whether nodes exist in BCS clusters to prevent recycling nodes by mistake. (App-only)
+获取业务列表: List businesses
+获取业务的拓扑树, 目前仅支持业务维度: Get the topology tree of a business; currently only the business level is supported
+获取云节点公网IP前缀列表: List public IP prefixes of cloud nodes
+获取云项目列表: List cloud projects
+获取仓库列表: List repositories
+获取关联的云集群信息，默认从数据库获取: Get the associated cloud cluster information, from the database by default
+获取命名空间的所有变量值: Get all variable values of a namespace
+获取多集群原生api resources资源列表: List native API resources across multiple clusters
+获取多集群原生资源列表: List native resources across multiple clusters
+获取多集群指定group、version原生资源列表: List native resources of the specified group and version across multiple clusters
+获取所有集群的变量值: Get variable values of all clusters
+获取拓扑主机: Get topology hosts
+获取拓扑主机ID: Get topology host IDs
+获取指定 Pod 下单个容器信息: Get a single container of the specified pod
+获取指定 Pod 下单个容器环境变量信息: Get environment variables of a single container of the specified pod
+获取指定资源可用于表单化的 APIVersion: Get the APIVersions of the specified resource that support form editing
+获取指定资源表单 Schema: Get the form schema of the specified resource
+获取指定资源表单 Schema，不带集群信息: Get the form schema of the specified resource, without cluster information
+获取模板文件变量: Get template file variables
+获取模板文件文件夹详情: Get template file folder details
+获取模板文件版本详情: Get template file version details
+获取组件列表: List add-ons
+获取组件详情: Get add-on details
+获取节点详情接口: Get node details
+获取视图配置列表: List view configurations
+获取视图配置详情: Get view configuration details
+获取集群命名空间列表: List namespaces of a cluster
+获取集群命名空间列表（应用态）: List namespaces of a cluster (app-only)
+获取集群的所有变量值: Get all variable values of a cluster
+获取集群详情: Get cluster details
+获取集群详情（应用态）: Get cluster details (app-only)
+获取集群资源数量: Get the resource count of a cluster
+获取项目下所有变量定义: List all variable definitions of a project
+获取项目所有命名空间的变量值: Get variable values of all namespaces in a project
+获取项目详情: Get project details
+获取项目详情（应用态）: Get project details (app-only)
+行为前置自动化模板列表，action在操作行为前置执行: List of pre-action automation templates; the action is executed before the operation
+行为后置自动化模板列表，action在操作行为后置执行: List of post-action automation templates; the action is executed after the operation
+表单化数据渲染预览: Preview the rendering of form data
+表单化数据转换为 YAML: Convert form data to YAML
+要回滚到的 Release revision: Release revision to roll back to
+视图重命名: Rename a view
+计算类型: Compute type
+计算类型，计算类型 [General 通算, Intelligent智算]: 'Compute type [General: general computing, Intelligent: intelligent computing]'
+记录各模块功能自动化行为模板, 对接job系统, 完成自定义操作; 针对不同云的不同操作模版参数需自定义针对大部分操作，仅需要前置动作或后置动作即可. 可自由扩展: Automation templates of each module, integrated with the Job system to perform custom operations. Template parameters for different operations on different clouds must be customized; most operations only need a pre-action or post-action. Freely extensible
+设置加入的节点是否参与调度，默认值0表示参与调度，非0表示不参与调度(加入节点时可覆盖参数): Whether added nodes participate in scheduling. Default 0 means they participate; non-zero means they do not (can be overridden when adding nodes)
+调试标准运维任务: Debug a Standard Operations (SOPS) task
+购买实例的时长，单位：月。取值范围：1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60。: 'Purchase period of the instance, in months. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36, 48, 60.'
+购买时长类型: Purchase period type
+购买时长类型，【once一次性、periodic周期性】 目前对于整机额度来说仅支持一次性购买: 'Purchase period type [once: one-time, periodic: periodic]; currently only one-time purchase is supported for whole-machine quotas'
+购买时长配置: Purchase period configuration
+购买时长配置, 可能存在不限制时长: Purchase period configuration; the period may be unlimited
+资源名称: Resource name
+资源名称过滤，多个以英文逗号分隔: Filter by resource name, separated by commas
+资源来源业务ID列表: List of business IDs that resources come from
+资源来源业务ID列表，资源来源 [all]不限业务; [100148]可使用100148业务 [1068, 100148]资源可来源于多个业务: 'List of business IDs that resources come from: [all] any business; [100148] resources from business 100148; [1068, 100148] resources from multiple businesses'
+资源来源业务名称: Name of the business that resources come from
+资源池提供方: Resource pool provider
+资源类型: Resource type
+资源类型过滤: Filter by resource type
+资源类型过滤（extraInfo 中的 kind），多个以英文逗号分隔: Filter by resource type (kind in extraInfo), separated by commas
+资源类型过滤，如 Pod、Deployment，多个以英文逗号分隔: Filter by resource type, such as Pod or Deployment, separated by commas
+资源组名称: Resource group name
+超时时间，单位为分钟: Timeout, in minutes
+? |-
+  跳过当前失败Task
+
+  针对失败的任务, 进行跳过操作. 跳过操作仅操作当前失败任务且从下一步开始执行, 任务之间有相互依赖不建议跳过。适用于 Agent 需要执行写操作或修改资源的场景。需要提供必要的路径参数和请求体。返回结果可用于判断操作是否成功。
+: |-
+  Skip the current failed task
+
+  Skip a failed task. Skipping only affects the current failed task and execution continues from the next step; skipping is not recommended when tasks depend on each other. Suitable for scenarios where an agent needs to perform write operations or modify resources. The required path parameters and request body must be provided. The result can be used to determine whether the operation succeeded.
+输出格式: Output format
+运行时版本: Runtime version
+返回字段，多个以英文逗号分隔，不传返回全部字段: Fields to return, separated by commas; all fields are returned if not specified
+返回记录数量上限: Maximum number of records to return
+返回记录数量上限，默认 10: Maximum number of records to return, default 10
+通过模板文件夹ID获取模板文件及版本信息: Get template files and versions by template folder ID
+通过节点名称获取 Pod 列表: List pods by node name
+部门ID, 保留字段, 默认为0: Department ID, reserved field, default 0
+部门名称, 保留字段, 默认为空: Department name, reserved field, default empty
+配置模板名称: Configuration template name
+配额名称: Quota name
+配额数量（整机数量）: Quota amount (number of whole machines)
+重新调度 DaemonSet: Reschedule a DaemonSet
+重新调度 Deployment: Reschedule a Deployment
+重新调度 Deployment 下属的 Pod: Reschedule the pods of a Deployment
+重新调度 Pod: Reschedule a Pod
+重新调度 StatefulSet: Reschedule a StatefulSet
+重新调度 StatefulSets 下属的 Pod: Reschedule the pods of a StatefulSet
+重新调度 自定义资源: Reschedule a custom resource
+重新调度自定义资源下属的 Pod（仅 GameDeployment, GameStatefulSet 可用）: Reschedule the pods of a custom resource (only available for GameDeployment and GameStatefulSet)
+重装master节点的系统时，初始化password，机器被托管情况下有效: Initial password when reinstalling the system of master nodes, valid when the machines are managed
+重装时的初始密码, 可为空: Initial password for reinstallation, can be empty
+重试创建Cluster任务: Retry a cluster creation task
+? |-
+  重试失败Task
+
+  针对失败的任务, 进行重试操作. 重试仅限于失败任务且从当前失败step开始执行。
+: |-
+  Retry a failed task
+
+  Retry a failed task. Only failed tasks can be retried, and execution starts from the current failed step.
+重试日志采集规则: Retry a log collection rule
+镜像ID，必填字段: Image ID, required
+镜像名: Image name
+镜像提供方，可选值：PUBLIC_IMAGE、PRIVATE_IMAGE、SHARED_IMAGE、MARKET_IMAGE、CLUSTER_IMAGE、ALL: 'Image provider, valid values: PUBLIC_IMAGE, PRIVATE_IMAGE, SHARED_IMAGE, MARKET_IMAGE, CLUSTER_IMAGE, ALL'
+镜像类型(PUBLIC_IMAGE/PRIVATE_IMAGE/MARKET_IMAGE/BCS_IMAGE): Image type (PUBLIC_IMAGE/PRIVATE_IMAGE/MARKET_IMAGE/BCS_IMAGE)
+镜像系统: Image OS
+集群 CPU 使用率: Cluster CPU usage
+集群 CPU 装箱率: Cluster CPU packing rate
+集群 ID: Cluster ID
+集群 Pod 使用率: Cluster pod usage
+集群ID: Cluster ID
+集群ID，例如BCS-K8S-000000(写入信息时直接指定clusterID，新创建时需平台生成): Cluster ID, such as BCS-K8S-000000 (specify clusterID directly when writing information; generated by the platform when created)
+集群ID，例如BCS-K8S-000000(手动录入信息时直接指定clusterID,自动导入会默认生成集群ID): Cluster ID, such as BCS-K8S-000000 (specify clusterID directly when entering information manually; generated by default for automatic import)
+集群ID，集群正在使用的镜像会添加额外信息: Cluster ID; additional information is added for images in use by the cluster
+集群Master或者节点IP列表, 需要提前纳管至蓝鲸平台。通过反向代理实现集群纳管: IP list of cluster masters or nodes, which must be managed by the BlueKing platform in advance. The cluster is managed through a reverse proxy
+'集群VPC-CNI模式是否为非固定IP，默认: FALSE 非固定IP': Whether VPC-CNI mode of the cluster uses non-fixed IPs, default FALSE (non-fixed IP)
+集群VpcCni网络模式(目前支持共享网卡模式tke-route-eni和独占网卡模式tke-direct-eni, 默认情况下是共享网卡模式): VpcCni network mode of the cluster (currently supports shared ENI mode tke-route-eni and exclusive ENI mode tke-direct-eni; shared ENI mode by default)
+集群kubeConfig文件: Cluster kubeConfig file
+集群master IP列表: List of cluster master IPs
+集群node IP列表: List of cluster node IPs
+集群service使用的IPv4地址池: IPv4 address pool used by cluster services
+集群service使用的IPv6地址池: IPv6 address pool used by cluster services
+集群使用OS信息(镜像ID/公共镜像, 为空时使用默认镜像ID): OS used by the cluster (image ID/public image; the default image ID is used when empty)
+集群使用的网络类型(ipv4/ipv6/dual),目前默认是ipv4类型: Network type used by the cluster (ipv4/ipv6/dual), currently ipv4 by default
+集群关联的云账号ID,默认为空。主要功能是获取云账号凭证。私有云场景下统一管理cloud账号，而公有云场景纳管不同云账号凭证: Cloud account ID associated with the cluster, empty by default. Mainly used to obtain cloud account credentials. Cloud accounts are managed centrally in private cloud scenarios, while credentials of different cloud accounts are managed in public cloud scenarios
+集群内存使用率: Cluster memory usage
+集群内存装箱率: Cluster memory packing rate
+集群变量值: Cluster variable value
+集群名称: Cluster name
+集群容器运行时实现，可选Docker、Containerd: Container runtime of the cluster, Docker or Containerd
+集群总IPv4地址池: Total IPv4 address pool of the cluster
+集群总IPv6地址池: Total IPv6 address pool of the cluster
+集群所在地域: Region of the cluster
+集群所在的资源组(azure云): Resource group of the cluster (Azure)
+集群扩容后多长时间开始判定缩容，默认10分钟: How long after cluster scale-up before scale-down is evaluated, default 10 minutes
+集群扩展CIDR,不同cloud配置不同: Extended CIDR of the cluster, configured differently for different clouds
+集群指标概览: Cluster metric overview
+集群提供者，云模板 ID: Cluster provider, cloud template ID
+集群提供者，云模板ID，影响具体云设施管理流程: Cluster provider, cloud template ID, which affects the cloud infrastructure management flow
+集群最大的Service数量: Maximum number of services in the cluster
+集群模块ID(CA添加节点时模块转移): Cluster module ID (module transfer when CA adds nodes)
+集群模块ID(CA添加节点时模块转移)(废弃): Cluster module ID (module transfer when CA adds nodes) (deprecated)
+? |-
+  集群添加子网资源
+
+  集群添加子网资源, 腾讯云VPC-CNI模式下添加子网。
+: |-
+  Add subnet resources to a cluster
+
+  Add subnet resources to a cluster; adds subnets in Tencent Cloud VPC-CNI mode.
+集群状态，可能状态CREATING，RUNNING，DELETING，FALURE，INITIALIZATION，DELETED: Cluster status, possible values CREATING, RUNNING, DELETING, FALURE, INITIALIZATION, DELETED
+集群环境, 例如[prod, debug, stag]: Cluster environment, such as [prod, debug, stag]
+集群磁盘 IO 使用率: Cluster disk IO usage
+集群磁盘使用率: Cluster disk usage
+集群私有网络id，云上集群填写: VPC ID of the cluster, required for cloud clusters
+集群端口所在的子网ID(开启内网访问所需): Subnet ID of the cluster endpoint (required for internal network access)
+集群等级，针对托管集群生效: Cluster level, applies to managed clusters
+集群简要描述: Brief description of the cluster
+集群管理类型，公有云时生效，MANAGED_CLUSTER(云上托管集群)，INDEPENDENT_CLUSTER(独立集群，自行维护): 'Cluster management type, applies to public clouds: MANAGED_CLUSTER (managed cluster on the cloud), INDEPENDENT_CLUSTER (standalone cluster maintained by yourself)'
+集群管理类型，公有云时生效，MANAGED_CLUSTER(云上托管集群)，默认是 INDEPENDENT_CLUSTER(独立集群，自行维护): 'Cluster management type, applies to public clouds: MANAGED_CLUSTER (managed cluster on the cloud); default INDEPENDENT_CLUSTER (standalone cluster maintained by yourself)'
+集群类别，主要用于区分该集群是否是自建、导入(builder/importer), 默认是自建: Cluster category, mainly used to indicate whether the cluster is self-built or imported (builder/importer), self-built by default
+集群类型, 例如[federation, single], federation表示为联邦集群，single表示独立集群，默认为single: Cluster type, such as [federation, single]; federation means a federated cluster and single means a standalone cluster, default single
+集群网络状态, 主要是变更网络组件过程中记录网络状态: Cluster network status, mainly records the network status while network components are being changed
+集群网络类型(underlay/overlay): Cluster network type (underlay/overlay)
+集群网络类型(underlay/overlay),默认是overlay: Cluster network type (underlay/overlay), default overlay
+集群网络类型（包括GR(全局路由)和VPC-CNI两种模式，默认为GR.也支持CiliumOverlay模式（(flannel、calico、或者云上自研网络插件等)）: Cluster network type (GR (global routing) and VPC-CNI modes, default GR; CiliumOverlay mode is also supported (flannel, calico, or self-developed cloud network plugins))
+集群节点通用配置: Common configuration of cluster nodes
+集群规格: Cluster specification
+需要清理回收的IP列表: List of IPs to clean up and recycle
+页数: Page number
+页码: Page number
+项目 ID: Project ID
+项目 ID 或英文名: Project ID or project code
+项目 ID，共享集群在自身项目下按独立集群处理: Project ID; a shared cluster is treated as a standalone cluster in its own project
+项目 ID，多个以半角逗号分隔: Project IDs, separated by commas
+项目Code: Project code
+项目ID: Project ID
+项目ID, 全局唯一, 长度为32位字符串, 自动生成: Project ID, globally unique, a 32-character string generated automatically
+项目中文名称, 长度不能超过64字符: Project name, no longer than 64 characters
+项目中文名称，多个以半角逗号分隔: Project names, separated by commas
+项目中集群类型, 可选k8s/mesos: Cluster type of the project, k8s or mesos
+项目中集群类型, 可选k8s/mesos, 未来该字段可能废弃: Cluster type of the project, k8s or mesos; this field may be deprecated in the future
+项目关联的业务 ID，用于获取共享给该业务的集群: Business ID associated with the project, used to get clusters shared with this business
+项目创建者: Project creator
+项目名称: Project name
+项目属性: Project attributes
+项目描述, 尽量限制在100字符: Project description, preferably within 100 characters
+项目是否已经下线, 默认false: Whether the project is offline, default false
+项目标识（该配置中可能指蓝鲸项目等，非 BCS 项目时含义以实际业务为准）。BCS 场景下为 32 位十六进制字符串；与 projectCode 区别：projectID 为内部标识，projectCode 为人类可读的项目英文编码。: 'Project identifier (in this configuration it may refer to a BlueKing project and so on; for non-BCS projects, the meaning depends on the actual business). In BCS it is a 32-character hexadecimal string. Difference from projectCode: projectID is the internal identifier, while projectCode is the human-readable project code.'
+项目简要描述: Brief description of the project
+项目管理员: Project administrators
+项目类型, 保留字段, 默认为0, 可选 1:手游, 2:端游, 3:页游, 4:平台产品, 5:支撑产品: 'Project type, reserved field, default 0, valid values 1: mobile game, 2: PC game, 3: web game, 4: platform product, 5: support product'
+项目绑定的蓝鲸CMDB中业务ID信息: Business ID in BlueKing CMDB bound to the project
+项目编码(英文缩写), 全局唯一, 长度不能超过64字符: Project code (English abbreviation), globally unique, no longer than 64 characters
+项目英文名: Project code
+项目配额 ID: Project quota ID
+项目配额信息: Project quota information
+项目配额信息(支持不同类型): Project quota information (different types supported)
+预览更新集群组件: Preview a cluster add-on update
+预览模板文件部署: Preview template file deployment
+额外 Helm 参数: Extra Helm arguments
+额度共享配置: Quota sharing configuration
+默认外网方式导入, 为true时候以内网方式导入. 该字段仅对云导入生效: Imported via the external network by default; imported via the internal network when true. Only applies to cloud import
