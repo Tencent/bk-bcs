@@ -14,6 +14,7 @@
 package alicloud
 
 import (
+	"errors"
 	"sync"
 
 	proto "github.com/Tencent/bk-bcs/bcs-services/bcs-cluster-manager/api/clustermanager"
@@ -45,7 +46,14 @@ func (c *CloudValidateManager) CreateClusterValidate(req *proto.CreateClusterReq
 // ImportClusterValidate import cluster validate
 func (c *CloudValidateManager) ImportClusterValidate(req *proto.ImportClusterReq,
 	opt *cloudprovider.CommonOption) error {
-	return cloudprovider.ErrCloudNotImplemented
+	if req == nil || opt == nil || opt.Account == nil || req.AccountID == "" ||
+		req.CloudMode == nil || req.CloudMode.CloudID == "" {
+		return errors.New("alicloud cloud account and cluster ID are required")
+	}
+	if req.CloudMode.KubeConfig != "" || len(req.CloudMode.NodeIps) > 0 {
+		return errors.New("alicloud import requires an existing ACK cluster ID")
+	}
+	return api.ValidateRegion(req.Region)
 }
 
 // AddNodesToClusterValidate validate
@@ -79,7 +87,10 @@ func (c *CloudValidateManager) GetCloudRegionZonesValidate(req *proto.GetCloudRe
 // ListCloudRegionClusterValidate get cloud region zones validate
 func (c *CloudValidateManager) ListCloudRegionClusterValidate(req *proto.ListCloudRegionClusterRequest,
 	account *proto.Account) error {
-	return cloudprovider.ErrCloudNotImplemented
+	if req == nil || account == nil || account.SecretID == "" || account.SecretKey == "" {
+		return errors.New("alicloud account and region are required")
+	}
+	return api.ValidateRegion(req.Region)
 }
 
 // ListCloudSubnetsValidate list subnets validate
