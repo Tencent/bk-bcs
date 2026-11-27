@@ -383,128 +383,151 @@ func computeExpansionOption(context *contextinternal.Context, podEquivalenceGrou
 	return option, nil
 }
 
-// ScaleUp tries to scale the cluster up. Return true if it found a way to increase the size,
-// false if it didn't and error if an error occurred. Assumes that all nodes in the cluster are
-// ready and in sync with instance groups.
-// NOCC:golint/fnsize(设计如此)
-// nolint
-func ScaleUp(context *contextinternal.Context, processors *ca_processors.AutoscalingProcessors,
-	clusterStateRegistry *clusterstate.ClusterStateRegistry, unschedulablePods []*apiv1.Pod, nodes []*apiv1.Node,
-	daemonSets []*appsv1.DaemonSet, nodeInfos map[string]*schedulerframework.NodeInfo,
-	ignoredTaints taints.TaintKeySet, bufferNotEnough bool,
-	maxBulkScaleUpCount int,
-) (*status.ScaleUpStatus, errors.AutoscalerError) {
-	// From now on we only care about unschedulable pods that were marked after the newest
-	// node became available for the scheduler.
+type scaleUpRunState struct {
+	ctx                  *contextinternal.Context
+	processors           *ca_processors.AutoscalingProcessors
+	clusterStateRegistry *clusterstate.ClusterStateRegistry
+	unschedulablePods    []*apiv1.Pod
+	nodes                []*apiv1.Node
+	daemonSets           []*appsv1.DaemonSet
+	nodeInfos            map[string]*schedulerframework.NodeInfo
+	ignoredTaints        taints.TaintKeySet
+	nodeGroups           []cloudprovider.NodeGroup
+	upcomingNodes        []*schedulerframework.NodeInfo
+	podEquivalenceGroups []*podEquivalenceGroup
+	skippedNodeGroups    map[string]status.Reasons
+	scaleUpResourcesLeft scaleUpResourcesLimits
+	resourceLimiter      *cloudprovider.ResourceLimiter
+	gpuLabel             string
+	availableGPUTypes    map[string]struct{}
+	maxBulkScaleUpCount  int
+	now                  time.Time
+	hasPendingPods       bool
+	hasBufferShortage    bool
+}
+
+func newScaleUpRunState(context *contextinternal.Context, processors *ca_processors.AutoscalingProcessors,
+	clusterStateRegistry *clusterstate.ClusterStateRegistry, unschedulablePods []*apiv1.Pod,
+	nodes []*apiv1.Node, daemonSets []*appsv1.DaemonSet,
+	nodeInfos map[string]*schedulerframework.NodeInfo, ignoredTaints taints.TaintKeySet,
+	bufferNotEnough bool, maxBulkScaleUpCount int,
+) (*scaleUpRunState, *status.ScaleUpStatus, errors.AutoscalerError) {
 	if len(unschedulablePods) == 0 && !bufferNotEnough {
 		klog.V(1).Info("No unschedulable pods and buffer is enough")
-		return &status.ScaleUpStatus{Result: status.ScaleUpNotNeeded}, nil
+		return nil, &status.ScaleUpStatus{Result: status.ScaleUpNotNeeded}, nil
 	}
-
 	now := time.Now()
-
 	loggingQuota := klogx.PodsLoggingQuota()
-
 	for _, pod := range unschedulablePods {
 		klogx.V(1).UpTo(loggingQuota).Infof("Pod %s/%s is unschedulable", pod.Namespace, pod.Name)
 	}
 	klogx.V(1).Over(loggingQuota).Infof("%v other pods are also unschedulable", -loggingQuota.Left())
-
 	nodesFromNotAutoscaledGroups, filterErr := filterOutNodesFromNotAutoscaledGroups(nodes, context.CloudProvider)
 	if filterErr != nil {
-		return &status.ScaleUpStatus{Result: status.ScaleUpError}, filterErr.AddPrefix(
+		return nil, &status.ScaleUpStatus{Result: status.ScaleUpError}, filterErr.AddPrefix(
 			"failed to filter out nodes which are from not autoscaled groups: ")
 	}
-
 	nodeGroups := context.CloudProvider.NodeGroups()
 	gpuLabel := context.CloudProvider.GPULabel()
 	availableGPUTypes := context.CloudProvider.GetAvailableGPUTypes()
-
 	resourceLimiter, errCP := context.CloudProvider.GetResourceLimiter()
 	if errCP != nil {
-		return &status.ScaleUpStatus{Result: status.ScaleUpError}, errors.ToAutoscalerError(
-			errors.CloudProviderError,
-			errCP)
+		return nil, &status.ScaleUpStatus{Result: status.ScaleUpError}, errors.ToAutoscalerError(
+			errors.CloudProviderError, errCP)
 	}
-
 	scaleUpResourcesLeft, errLimits := computeScaleUpResourcesLeftLimits(context.AutoscalingContext, processors,
 		nodeGroups, nodeInfos, nodesFromNotAutoscaledGroups, resourceLimiter)
 	if errLimits != nil {
-		return &status.ScaleUpStatus{Result: status.ScaleUpError},
+		return nil, &status.ScaleUpStatus{Result: status.ScaleUpError},
 			errLimits.AddPrefix("Could not compute total resources: ")
 	}
-
 	upcomingNodes := make([]*schedulerframework.NodeInfo, 0)
 	for nodeGroup, numberOfNodes := range clusterStateRegistry.GetUpcomingNodes() {
 		nodeTemplate, found := nodeInfos[nodeGroup]
 		if !found {
-			return &status.ScaleUpStatus{Result: status.ScaleUpError}, errors.NewAutoscalerError(
-				errors.InternalError,
-				"failed to find template node for node group %s",
-				nodeGroup)
+			return nil, &status.ScaleUpStatus{Result: status.ScaleUpError}, errors.NewAutoscalerError(
+				errors.InternalError, "failed to find template node for node group %s", nodeGroup)
 		}
 		for i := 0; i < numberOfNodes; i++ {
 			upcomingNodes = append(upcomingNodes, nodeTemplate)
 		}
 	}
 	klog.V(4).Infof("Upcoming %d nodes", len(upcomingNodes))
-
-	// expansionOptions := make(map[string]expander.Option, 0)
-
 	if processors != nil && processors.NodeGroupListProcessor != nil {
 		var errProc error
 		nodeGroups, nodeInfos, errProc = processors.NodeGroupListProcessor.Process(context.AutoscalingContext,
 			nodeGroups, nodeInfos, unschedulablePods)
 		if errProc != nil {
-			return &status.ScaleUpStatus{Result: status.ScaleUpError},
+			return nil, &status.ScaleUpStatus{Result: status.ScaleUpError},
 				errors.ToAutoscalerError(errors.InternalError, errProc)
 		}
 	}
-
 	podEquivalenceGroups := buildPodEquivalenceGroups(unschedulablePods)
+	hasPendingPods := len(unschedulablePods) > 0
+	return &scaleUpRunState{
+		ctx: context, processors: processors, clusterStateRegistry: clusterStateRegistry,
+		unschedulablePods: unschedulablePods, nodes: nodes, daemonSets: daemonSets,
+		nodeInfos: nodeInfos, ignoredTaints: ignoredTaints, nodeGroups: nodeGroups,
+		upcomingNodes: upcomingNodes, podEquivalenceGroups: podEquivalenceGroups,
+		scaleUpResourcesLeft: scaleUpResourcesLeft, resourceLimiter: resourceLimiter,
+		gpuLabel: gpuLabel, availableGPUTypes: availableGPUTypes,
+		maxBulkScaleUpCount: maxBulkScaleUpCount, now: now, hasPendingPods: hasPendingPods,
+		hasBufferShortage: bufferNotEnough,
+	}, nil, nil
+}
+
+// ScaleUp tries to scale the cluster up. Return true if it found a way to increase the size,
+// false if it didn't and error if an error occurred. Assumes that all nodes in the cluster are
+// ready and in sync with instance groups.
+func ScaleUp(context *contextinternal.Context, processors *ca_processors.AutoscalingProcessors,
+	clusterStateRegistry *clusterstate.ClusterStateRegistry, unschedulablePods []*apiv1.Pod, nodes []*apiv1.Node,
+	daemonSets []*appsv1.DaemonSet, nodeInfos map[string]*schedulerframework.NodeInfo,
+	ignoredTaints taints.TaintKeySet, bufferNotEnough bool,
+	maxBulkScaleUpCount int,
+) (*status.ScaleUpStatus, errors.AutoscalerError) {
+	state, result, err := newScaleUpRunState(context, processors, clusterStateRegistry, unschedulablePods, nodes,
+		daemonSets, nodeInfos, ignoredTaints, bufferNotEnough, maxBulkScaleUpCount)
+	if state == nil {
+		return result, err
+	}
 
 	// Separate Pod-Triggered and Buffer-Triggered Scale-Up Paths
 	// Priority: If pending pods have valid expansion options, handle pods first;
 	//           Otherwise fall back to buffer expansion if buffer shortage exists
-
-	var expansionOptions map[string]expander.Option
-	var skippedNodeGroups map[string]status.Reasons
-	var scaleUpStatus *status.ScaleUpStatus
-	var errCompute errors.AutoscalerError
-
-	// Determine trigger type with priority
-	hasPendingPods := len(unschedulablePods) > 0
-	hasBufferShortage := bufferNotEnough
-
-	if hasPendingPods {
+	if state.hasPendingPods {
 		// Pod-Triggered Expansion: Single NodeGroup selection via Expander
-		klog.V(1).Infof("[Pod-Triggered] Scale-up triggered by %d unschedulable pod(s)", len(unschedulablePods))
+		klog.V(1).Infof("[Pod-Triggered] Scale-up triggered by %d unschedulable pod(s)",
+			len(state.unschedulablePods))
 
 		// Compute expansion options for ALL NodeGroups
-		expansionOptions, skippedNodeGroups, scaleUpStatus, errCompute = computeExpansionOptionForNodeGroups(context,
-			podEquivalenceGroups, nodeGroups, nodeInfos, clusterStateRegistry, processors, resourceLimiter,
-			scaleUpResourcesLeft, now, false) // bufferNotEnough=false for pod path
+		expansionOptions, skippedNodeGroups, scaleUpStatus, errCompute := computeExpansionOptionForNodeGroups(
+			state.ctx, state.podEquivalenceGroups, state.nodeGroups, state.nodeInfos,
+			state.clusterStateRegistry, state.processors, state.resourceLimiter,
+			state.scaleUpResourcesLeft, state.now, false) // bufferNotEnough=false for pod path
+		state.skippedNodeGroups = skippedNodeGroups
 		if errCompute != nil {
 			return scaleUpStatus, errCompute
 		}
 
 		if len(expansionOptions) == 0 {
 			// No expansion options for pending pods
-			if !hasBufferShortage {
+			if !state.hasBufferShortage {
 				klog.V(1).Info("[Pod-Triggered] No expansion options available for pending pods")
-				return &status.ScaleUpStatus{
-					Result:                  status.ScaleUpNoOptionsAvailable,
-					PodsRemainUnschedulable: getRemainingPods(podEquivalenceGroups, skippedNodeGroups),
-					ConsideredNodeGroups:    nodeGroups,
-				}, nil
+				return state.noOptionsResult(skippedNodeGroups), nil
 			}
 			// Fall back to buffer expansion since pods cannot be scheduled
-			klog.V(1).Infof("[Priority] Pending pods have no valid expansion options, falling back to buffer-triggered expansion")
+			klog.V(1).Infof(
+				"[Priority] Pending pods have no valid expansion options, " +
+					"falling back to buffer-triggered expansion",
+			)
 		} else {
 			// Has valid expansion options for pods - use pod path
-			if hasBufferShortage {
-				klog.V(1).Infof("[Priority] Both pending pods (%d) and buffer shortage detected - pods have valid options, buffer deferred to next cycle",
-					len(unschedulablePods))
+			if state.hasBufferShortage {
+				klog.V(1).Infof(
+					"[Priority] Both pending pods (%d) and buffer shortage detected - "+
+						"pods have valid options, buffer deferred to next cycle",
+					len(state.unschedulablePods),
+				)
 			}
 
 			// Select single best option using Expander strategy
@@ -512,24 +535,21 @@ func ScaleUp(context *contextinternal.Context, processors *ca_processors.Autosca
 			for _, o := range expansionOptions {
 				options = append(options, o)
 			}
-			bestOption := context.ExpanderStrategy.BestOption(options, nodeInfos)
+			bestOption := state.ctx.ExpanderStrategy.BestOption(options, state.nodeInfos)
 			if bestOption != nil && bestOption.NodeCount > 0 {
 				klog.V(1).Infof("[Pod-Triggered] Selected NodeGroup %s for expansion (nodes: %d)",
 					bestOption.NodeGroup.Id(), bestOption.NodeCount)
-				return optimizeBestOption(context, processors, clusterStateRegistry, daemonSets, nodes,
-					upcomingNodes, nodeInfos, scaleUpResourcesLeft, resourceLimiter, ignoredTaints, expansionOptions,
-					podEquivalenceGroups, gpuLabel, availableGPUTypes, skippedNodeGroups, nodeGroups,
-					maxBulkScaleUpCount, false, now, bestOption)
+				return optimizeBestOption(state.ctx, state.processors, state.clusterStateRegistry, state.daemonSets,
+					state.nodes, state.upcomingNodes, state.nodeInfos, state.scaleUpResourcesLeft,
+					state.resourceLimiter, state.ignoredTaints, expansionOptions, state.podEquivalenceGroups,
+					state.gpuLabel, state.availableGPUTypes, skippedNodeGroups, state.nodeGroups,
+					state.maxBulkScaleUpCount, false, state.now, bestOption)
 			}
 
 			// Expander didn't select a valid option (shouldn't happen, but handle gracefully)
-			if !hasBufferShortage {
+			if !state.hasBufferShortage {
 				klog.V(1).Info("[Pod-Triggered] No valid expansion option selected by Expander")
-				return &status.ScaleUpStatus{
-					Result:                  status.ScaleUpNoOptionsAvailable,
-					PodsRemainUnschedulable: getRemainingPods(podEquivalenceGroups, skippedNodeGroups),
-					ConsideredNodeGroups:    nodeGroups,
-				}, nil
+				return state.noOptionsResult(skippedNodeGroups), nil
 			}
 			klog.V(1).Info("[Priority] Expander didn't select valid option for pods, falling back to buffer expansion")
 		}
@@ -539,133 +559,149 @@ func ScaleUp(context *contextinternal.Context, processors *ca_processors.Autosca
 	// Executed when:
 	//   1. No pending pods, OR
 	//   2. Pending pods exist but have no valid expansion options (fallback)
-	if hasBufferShortage {
-		// Buffer-Triggered Expansion: Multi-Set expansion
-		klog.V(1).Infof("[Buffer-Triggered] Scale-up triggered by buffer shortage in %d Set(s)",
-			len(context.TriggeredNodeGroupSets))
-
-		// Filter NodeGroups to only those in triggered Sets
-		filteredNodeGroups := filterNodeGroupsByTriggeredSets(context, nodeGroups)
-		if len(filteredNodeGroups) == 0 {
-			klog.V(1).Info("[Buffer-Triggered] No NodeGroups in triggered Sets")
-			result := &status.ScaleUpStatus{
-				Result:               status.ScaleUpNotNeeded,
-				ConsideredNodeGroups: nodeGroups,
-			}
-			if hasPendingPods {
-				result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, skippedNodeGroups)
-			}
-			return result, nil
-		}
-
-		// Compute expansion options for filtered NodeGroups
-		bufferExpansionOptions, bufferSkippedNodeGroups, scaleUpStatus, errCompute := computeExpansionOptionForNodeGroups(context,
-			podEquivalenceGroups, filteredNodeGroups, nodeInfos, clusterStateRegistry, processors, resourceLimiter,
-			scaleUpResourcesLeft, now, true) // bufferNotEnough=true for buffer path
-		if errCompute != nil {
-			return scaleUpStatus, errCompute
-		}
-
-		if len(bufferExpansionOptions) == 0 {
-			klog.V(1).Info("[Buffer-Triggered] No expansion options available")
-			result := &status.ScaleUpStatus{
-				Result:               status.ScaleUpNoOptionsAvailable,
-				ConsideredNodeGroups: nodeGroups,
-			}
-			if hasPendingPods {
-				// Merge skipped node groups from both pod and buffer paths
-				mergedSkipped := make(map[string]status.Reasons)
-				for ng, reason := range skippedNodeGroups {
-					mergedSkipped[ng] = reason
-				}
-				for ng, reason := range bufferSkippedNodeGroups {
-					if _, exists := mergedSkipped[ng]; !exists {
-						mergedSkipped[ng] = reason
-					}
-				}
-				result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, mergedSkipped)
-			}
-			return result, nil
-		}
-
-		// Check if multi-Set expansion is enabled
-		useMultiSet := shouldUseMultiSetExpansion(context)
-
-		if !useMultiSet {
-			// Fallback: single NodeGroup selection if multi-Set disabled
-			klog.V(2).Info("[Buffer-Triggered] Multi-Set expansion disabled, using single NodeGroup selection")
-			options := make([]expander.Option, 0, len(bufferExpansionOptions))
-			for _, o := range bufferExpansionOptions {
-				options = append(options, o)
-			}
-			bestOption := context.ExpanderStrategy.BestOption(options, nodeInfos)
-			if bestOption != nil && bestOption.NodeCount > 0 {
-				return optimizeBestOption(context, processors, clusterStateRegistry, daemonSets, nodes,
-					upcomingNodes, nodeInfos, scaleUpResourcesLeft, resourceLimiter, ignoredTaints, bufferExpansionOptions,
-					podEquivalenceGroups, gpuLabel, availableGPUTypes, bufferSkippedNodeGroups, nodeGroups,
-					maxBulkScaleUpCount, true, now, bestOption)
-			}
-			result := &status.ScaleUpStatus{
-				Result:               status.ScaleUpNoOptionsAvailable,
-				ConsideredNodeGroups: nodeGroups,
-			}
-			if hasPendingPods {
-				result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, bufferSkippedNodeGroups)
-			}
-			return result, nil
-		}
-
-		// Multi-Set expansion: select best option per Set
-		klog.V(1).Infof("[Buffer-Triggered] Using multi-Set expansion with %d expansion options", len(bufferExpansionOptions))
-
-		setPlans := selectBestOptionsPerSet(context, bufferExpansionOptions, nodeInfos)
-		klog.V(1).Infof("[Buffer-Triggered] Selected best options for %d Set(s)", len(setPlans))
-
-		if len(setPlans) == 0 {
-			klog.V(1).Info("[Buffer-Triggered] No Set plans available after selection")
-			result := &status.ScaleUpStatus{
-				Result:               status.ScaleUpNoOptionsAvailable,
-				ConsideredNodeGroups: nodeGroups,
-			}
-			if hasPendingPods {
-				result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, bufferSkippedNodeGroups)
-			}
-			return result, nil
-		}
-
-		// Select which Sets to expand based on resource limits and priority
-		maxConcurrentSets := getMaxConcurrentSets(context)
-		selectedSets := selectSetsToExpand(setPlans, scaleUpResourcesLeft, maxConcurrentSets)
-		klog.V(1).Infof("[Buffer-Triggered] Selected %d Set(s) for concurrent expansion (from %d candidates)",
-			len(selectedSets), len(setPlans))
-
-		if len(selectedSets) == 0 {
-			klog.V(1).Info("[Buffer-Triggered] No Sets selected (resource limits exceeded)")
-			result := &status.ScaleUpStatus{
-				Result:               status.ScaleUpNoOptionsAvailable,
-				ConsideredNodeGroups: nodeGroups,
-			}
-			if hasPendingPods {
-				result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, bufferSkippedNodeGroups)
-			}
-			return result, nil
-		}
-
-		// Execute multi-Set expansion
-		return executeMultiSetExpansion(context, processors, clusterStateRegistry, daemonSets, nodes,
-			upcomingNodes, nodeInfos, scaleUpResourcesLeft, resourceLimiter, ignoredTaints,
-			podEquivalenceGroups, gpuLabel, availableGPUTypes, bufferSkippedNodeGroups, nodeGroups,
-			maxBulkScaleUpCount, now, selectedSets)
-
+	if state.hasBufferShortage {
+		return state.scaleUpForBufferShortage()
 	}
+
 	// No trigger - should not happen as we checked at entry
+	return state.noScaleUpTriggerResult(), nil
+}
+
+func (s *scaleUpRunState) scaleUpForBufferShortage() (*status.ScaleUpStatus, errors.AutoscalerError) {
+	// Buffer-Triggered Expansion: Multi-Set expansion
+	klog.V(1).Infof("[Buffer-Triggered] Scale-up triggered by buffer shortage in %d Set(s)",
+		len(s.ctx.TriggeredNodeGroupSets))
+
+	// Filter NodeGroups to only those in triggered Sets
+	filteredNodeGroups := filterNodeGroupsByTriggeredSets(s.ctx, s.nodeGroups)
+	if len(filteredNodeGroups) == 0 {
+		klog.V(1).Info("[Buffer-Triggered] No NodeGroups in triggered Sets")
+		return s.bufferNotNeededResult(), nil
+	}
+
+	// Compute expansion options for filtered NodeGroups
+	bufferExpansionOptions, bufferSkippedNodeGroups, scaleUpStatus, errCompute := computeExpansionOptionForNodeGroups(
+		s.ctx, s.podEquivalenceGroups, filteredNodeGroups, s.nodeInfos,
+		s.clusterStateRegistry, s.processors, s.resourceLimiter,
+		s.scaleUpResourcesLeft, s.now, true) // bufferNotEnough=true for buffer path
+	if errCompute != nil {
+		return scaleUpStatus, errCompute
+	}
+
+	if len(bufferExpansionOptions) == 0 {
+		klog.V(1).Info("[Buffer-Triggered] No expansion options available")
+		skipped := bufferSkippedNodeGroups
+		if s.hasPendingPods {
+			// Merge skipped node groups from both pod and buffer paths
+			skipped = mergeSkippedNodeGroups(s.skippedNodeGroups, bufferSkippedNodeGroups)
+		}
+		return s.noOptionsResult(skipped), nil
+	}
+
+	// Check if multi-Set expansion is enabled
+	useMultiSet := shouldUseMultiSetExpansion(s.ctx)
+
+	if !useMultiSet {
+		// Fallback: single NodeGroup selection if multi-Set disabled
+		klog.V(2).Info("[Buffer-Triggered] Multi-Set expansion disabled, using single NodeGroup selection")
+		options := make([]expander.Option, 0, len(bufferExpansionOptions))
+		for _, o := range bufferExpansionOptions {
+			options = append(options, o)
+		}
+		bestOption := s.ctx.ExpanderStrategy.BestOption(options, s.nodeInfos)
+		if bestOption != nil && bestOption.NodeCount > 0 {
+			return optimizeBestOption(s.ctx, s.processors, s.clusterStateRegistry, s.daemonSets,
+				s.nodes, s.upcomingNodes, s.nodeInfos, s.scaleUpResourcesLeft,
+				s.resourceLimiter, s.ignoredTaints, bufferExpansionOptions, s.podEquivalenceGroups,
+				s.gpuLabel, s.availableGPUTypes, bufferSkippedNodeGroups, s.nodeGroups,
+				s.maxBulkScaleUpCount, true, s.now, bestOption)
+		}
+		return s.noOptionsResult(bufferSkippedNodeGroups), nil
+	}
+
+	return s.scaleUpWithMultipleSets(bufferExpansionOptions, bufferSkippedNodeGroups)
+}
+
+func (s *scaleUpRunState) scaleUpWithMultipleSets(
+	bufferExpansionOptions map[string]expander.Option,
+	bufferSkippedNodeGroups map[string]status.Reasons,
+) (*status.ScaleUpStatus, errors.AutoscalerError) {
+	// Multi-Set expansion: select best option per Set
+	klog.V(1).Infof("[Buffer-Triggered] Using multi-Set expansion with %d expansion options",
+		len(bufferExpansionOptions))
+
+	setPlans := selectBestOptionsPerSet(s.ctx, bufferExpansionOptions, s.nodeInfos)
+	klog.V(1).Infof("[Buffer-Triggered] Selected best options for %d Set(s)", len(setPlans))
+
+	if len(setPlans) == 0 {
+		klog.V(1).Info("[Buffer-Triggered] No Set plans available after selection")
+		return s.noOptionsResult(bufferSkippedNodeGroups), nil
+	}
+
+	// Select which Sets to expand based on resource limits and priority
+	maxConcurrentSets := getMaxConcurrentSets(s.ctx)
+	selectedSets := selectSetsToExpand(setPlans, s.scaleUpResourcesLeft, maxConcurrentSets)
+	klog.V(1).Infof("[Buffer-Triggered] Selected %d Set(s) for concurrent expansion (from %d candidates)",
+		len(selectedSets), len(setPlans))
+
+	if len(selectedSets) == 0 {
+		klog.V(1).Info("[Buffer-Triggered] No Sets selected (resource limits exceeded)")
+		return s.noOptionsResult(bufferSkippedNodeGroups), nil
+	}
+
+	// Execute multi-Set expansion
+	return executeMultiSetExpansion(s.ctx, s.processors, s.clusterStateRegistry, s.daemonSets,
+		s.nodes, s.upcomingNodes, s.nodeInfos, s.scaleUpResourcesLeft, s.resourceLimiter,
+		s.ignoredTaints, s.podEquivalenceGroups, s.gpuLabel, s.availableGPUTypes,
+		bufferSkippedNodeGroups, s.nodeGroups, s.maxBulkScaleUpCount, s.now, selectedSets)
+}
+
+func (s *scaleUpRunState) noOptionsResult(skipped map[string]status.Reasons) *status.ScaleUpStatus {
+	result := &status.ScaleUpStatus{
+		Result:               status.ScaleUpNoOptionsAvailable,
+		ConsideredNodeGroups: s.nodeGroups,
+	}
+	if s.hasPendingPods {
+		result.PodsRemainUnschedulable = getRemainingPods(s.podEquivalenceGroups, skipped)
+	}
+	return result
+}
+
+func (s *scaleUpRunState) bufferNotNeededResult() *status.ScaleUpStatus {
+	result := &status.ScaleUpStatus{
+		Result:               status.ScaleUpNotNeeded,
+		ConsideredNodeGroups: s.nodeGroups,
+	}
+	if s.hasPendingPods {
+		result.PodsRemainUnschedulable = getRemainingPods(s.podEquivalenceGroups, s.skippedNodeGroups)
+	}
+	return result
+}
+
+func (s *scaleUpRunState) noScaleUpTriggerResult() *status.ScaleUpStatus {
 	klog.V(1).Info("No scale-up trigger detected")
 	result := &status.ScaleUpStatus{Result: status.ScaleUpNotNeeded}
-	if hasPendingPods {
-		result.PodsRemainUnschedulable = getRemainingPods(podEquivalenceGroups, skippedNodeGroups)
-		result.ConsideredNodeGroups = nodeGroups
+	if s.hasPendingPods {
+		result.PodsRemainUnschedulable = getRemainingPods(s.podEquivalenceGroups, s.skippedNodeGroups)
+		result.ConsideredNodeGroups = s.nodeGroups
 	}
-	return result, nil
+	return result
+}
+
+func mergeSkippedNodeGroups(
+	podSkipped map[string]status.Reasons,
+	bufferSkipped map[string]status.Reasons,
+) map[string]status.Reasons {
+	merged := make(map[string]status.Reasons)
+	for ng, reason := range podSkipped {
+		merged[ng] = reason
+	}
+	for ng, reason := range bufferSkipped {
+		if _, exists := merged[ng]; !exists {
+			merged[ng] = reason
+		}
+	}
+	return merged
 }
 
 // optimizeBestOption generates the best scale up options

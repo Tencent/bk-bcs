@@ -32,12 +32,15 @@ import (
 	"k8s.io/autoscaler/cluster-autoscaler/core/utils"
 	"k8s.io/autoscaler/cluster-autoscaler/estimator"
 	"k8s.io/autoscaler/cluster-autoscaler/expander"
+	"k8s.io/autoscaler/cluster-autoscaler/processors/status"
 	kube_util "k8s.io/autoscaler/cluster-autoscaler/utils/kubernetes"
 	. "k8s.io/autoscaler/cluster-autoscaler/utils/test"
 	"k8s.io/autoscaler/cluster-autoscaler/utils/units"
 	"k8s.io/client-go/kubernetes/fake"
 	kube_record "k8s.io/client-go/tools/record"
 	schedulerframework "k8s.io/kubernetes/pkg/scheduler/framework"
+
+	contextinternal "github.com/Tencent/bk-bcs/bcs-runtime/bcs-k8s/bcs-component/bcs-cluster-autoscaler/context"
 )
 
 var defaultOptions = config.AutoscalingOptions{
@@ -922,4 +925,124 @@ func TestGetUpcomingNodes(t *testing.T) {
 	t.Logf("upcoming: %v", upcomingNodes)
 
 	assert.Equal(t, 1, len(upcomingNodes))
+}
+
+type scaleUpTestReasons []string
+
+func (r scaleUpTestReasons) Reasons() []string {
+	return r
+}
+
+func TestScaleUpRefactorNewStateReturnsNotNeededWithoutTriggers(t *testing.T) {
+	state, result, err := newScaleUpRunState(nil, nil, nil, nil, nil, nil, nil, nil, false, 0)
+
+	assert.Nil(t, state)
+	assert.Nil(t, err)
+	assert.NotNil(t, result)
+	assert.Equal(t, status.ScaleUpNotNeeded, result.Result)
+}
+
+func TestScaleUpRefactorMergeSkippedNodeGroupsKeepsPodReasonOnConflict(t *testing.T) {
+	podReason := scaleUpTestReasons{"pod reason"}
+	bufferReason := scaleUpTestReasons{"buffer reason"}
+
+	merged := mergeSkippedNodeGroups(
+		map[string]status.Reasons{"ng1": podReason},
+		map[string]status.Reasons{"ng1": bufferReason, "ng2": bufferReason},
+	)
+
+	assert.Equal(t, podReason, merged["ng1"])
+	assert.Equal(t, bufferReason, merged["ng2"])
+}
+
+func TestScaleUpRefactorNoOptionsResultIncludesRemainingPodsForPendingPods(t *testing.T) {
+	nodeGroups := []cloudprovider.NodeGroup{nil}
+	skipped := map[string]status.Reasons{"ng1": scaleUpTestReasons{"pod reason"}}
+	state := &scaleUpRunState{
+		nodeGroups:           nodeGroups,
+		podEquivalenceGroups: []*podEquivalenceGroup{{pods: []*apiv1.Pod{BuildTestPod("p1", 100, 0)}}},
+		hasPendingPods:       true,
+	}
+
+	result := state.noOptionsResult(skipped)
+	assert.Equal(t, status.ScaleUpNoOptionsAvailable, result.Result)
+	assert.Equal(t, nodeGroups, result.ConsideredNodeGroups)
+	assert.Len(t, result.PodsRemainUnschedulable, 1)
+	assert.Equal(t, skipped, result.PodsRemainUnschedulable[0].SkippedNodeGroups)
+
+	state.hasPendingPods = false
+	result = state.noOptionsResult(skipped)
+	assert.Empty(t, result.PodsRemainUnschedulable)
+}
+
+func TestScaleUpRefactorBufferNotNeededResultIncludesConsideredNodeGroups(t *testing.T) {
+	nodeGroups := []cloudprovider.NodeGroup{nil}
+	skipped := map[string]status.Reasons{"ng1": scaleUpTestReasons{"pod reason"}}
+	state := &scaleUpRunState{
+		nodeGroups:           nodeGroups,
+		podEquivalenceGroups: []*podEquivalenceGroup{{pods: []*apiv1.Pod{BuildTestPod("p1", 100, 0)}}},
+		skippedNodeGroups:    skipped,
+		hasPendingPods:       true,
+	}
+
+	result := state.bufferNotNeededResult()
+	assert.Equal(t, status.ScaleUpNotNeeded, result.Result)
+	assert.Equal(t, nodeGroups, result.ConsideredNodeGroups)
+	assert.Len(t, result.PodsRemainUnschedulable, 1)
+	assert.Equal(t, skipped, result.PodsRemainUnschedulable[0].SkippedNodeGroups)
+
+	state.hasPendingPods = false
+	result = state.bufferNotNeededResult()
+	assert.Empty(t, result.PodsRemainUnschedulable)
+}
+
+func TestScaleUpRefactorNoScaleUpTriggerResultIncludesRemainingPodsForPendingPods(t *testing.T) {
+	nodeGroups := []cloudprovider.NodeGroup{nil}
+	skipped := map[string]status.Reasons{"ng1": scaleUpTestReasons{"pod reason"}}
+	state := &scaleUpRunState{
+		nodeGroups:           nodeGroups,
+		podEquivalenceGroups: []*podEquivalenceGroup{{pods: []*apiv1.Pod{BuildTestPod("p1", 100, 0)}}},
+		skippedNodeGroups:    skipped,
+		hasPendingPods:       true,
+	}
+
+	result := state.noScaleUpTriggerResult()
+	assert.Equal(t, status.ScaleUpNotNeeded, result.Result)
+	assert.Equal(t, nodeGroups, result.ConsideredNodeGroups)
+	assert.Len(t, result.PodsRemainUnschedulable, 1)
+	assert.Equal(t, skipped, result.PodsRemainUnschedulable[0].SkippedNodeGroups)
+
+	state.hasPendingPods = false
+	result = state.noScaleUpTriggerResult()
+	assert.Nil(t, result.ConsideredNodeGroups)
+	assert.Empty(t, result.PodsRemainUnschedulable)
+}
+
+func TestScaleUpRefactorScaleUpForBufferShortageReturnsNotNeededWithoutTriggeredNodeGroups(t *testing.T) {
+	state := &scaleUpRunState{
+		ctx:                  &contextinternal.Context{TriggeredNodeGroupSets: []string{"set-a"}},
+		nodeGroups:           []cloudprovider.NodeGroup{},
+		podEquivalenceGroups: []*podEquivalenceGroup{},
+		hasBufferShortage:    true,
+	}
+
+	result, err := state.scaleUpForBufferShortage()
+	assert.Nil(t, err)
+	assert.NotNil(t, result)
+	assert.Equal(t, status.ScaleUpNotNeeded, result.Result)
+	assert.Empty(t, result.ConsideredNodeGroups)
+	assert.Empty(t, result.PodsRemainUnschedulable)
+}
+
+func TestScaleUpRefactorScaleUpWithMultipleSetsReturnsNoOptionsWithoutPlans(t *testing.T) {
+	state := &scaleUpRunState{
+		ctx:                  &contextinternal.Context{},
+		nodeGroups:           []cloudprovider.NodeGroup{},
+		podEquivalenceGroups: []*podEquivalenceGroup{},
+	}
+
+	result, err := state.scaleUpWithMultipleSets(map[string]expander.Option{}, nil)
+	assert.Nil(t, err)
+	assert.NotNil(t, result)
+	assert.Equal(t, status.ScaleUpNoOptionsAvailable, result.Result)
 }
