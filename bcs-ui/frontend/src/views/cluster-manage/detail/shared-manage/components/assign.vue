@@ -45,8 +45,8 @@
           <bk-radio-button value="assigned">
             {{ $t('cluster.sharedManage.assign.filter.assigned') }} {{ counts.assigned }}
           </bk-radio-button>
-          <bk-radio-button value="locked">
-            {{ $t('cluster.sharedManage.assign.filter.locked') }} {{ counts.locked }}
+          <bk-radio-button value="pending">
+            {{ $t('cluster.sharedManage.assign.filter.pending') }} {{ counts.pending }}
           </bk-radio-button>
         </bk-radio-group>
         <bcs-select
@@ -305,18 +305,19 @@ const lockReason = (ns: INativeNamespace) => {
   }
   return '';
 };
-// 分类（设计稿 §5.3.2）：全部不过滤；未分配 = 未归属且可分配；已分配 = 有归属；不可操作 = 未归属且不可分配
-// 兼容后端扩展字段未上线：allocatable 缺省视为可分配
-type ICategory = 'all' | 'unassigned' | 'assigned' | 'locked';
+// 分类：全部不过滤；审批中 = 创建审批单未结束（审批中的命名空间尚未创建，优先归类）；
+// 已分配 = 有归属；未分配 = 无归属（含系统 / vcluster 等不可操作的命名空间）
+type ICategory = 'all' | 'unassigned' | 'assigned' | 'pending';
+const isPending = (ns: INativeNamespace) => !!ns.itsmTicketStatus;
 const categoryOf = (ns: INativeNamespace): ICategory => {
+  if (isPending(ns)) return 'pending';
   if (ns.projectCode) return 'assigned';
-  if (ns.allocatable === false) return 'locked';
   return 'unassigned';
 };
 
 // 筛选状态（分类与 URL query.category 双向同步，刷新后保持）
 // 本地变更写回路由、路由外部变更（如「去分配」）同步到本地，双向守卫防回环与重复导航
-const VALID_CATEGORIES: ICategory[] = ['all', 'unassigned', 'assigned', 'locked'];
+const VALID_CATEGORIES: ICategory[] = ['all', 'unassigned', 'assigned', 'pending'];
 const category = ref<ICategory>('all');
 watch(category, (value) => {
   const target = value === 'all' ? undefined : value;
@@ -338,7 +339,7 @@ const projectFilter = ref('');
 const keyword = ref('');
 
 const counts = computed(() => {
-  const result = { all: props.namespaceList.length, unassigned: 0, assigned: 0, locked: 0 };
+  const result = { all: props.namespaceList.length, unassigned: 0, assigned: 0, pending: 0 };
   props.namespaceList.forEach((ns) => {
     result[categoryOf(ns)] += 1;
   });

@@ -947,7 +947,7 @@ cluster:
         all: 全部
         unassigned: 未分配
         assigned: 已分配
-        locked: 不可操作
+        pending: 审批中
       placeholder:
         project: 全部归属项目
         search: 搜索命名空间名称
@@ -1029,7 +1029,7 @@ cluster:
         successMsg: '已为「{project}」创建命名空间 {name}'
       status:
         unallocatable: 系统 / vcluster 命名空间，不可分配
-        pendingReview: cluster.sharedManage.assign.status.pendingReview
+        pendingReview: 创建审批中，暂不可操作
     overview:
       noQuotaAlert: '{num} 个已分配的命名空间没有设置配额，实际用量可能超出预期。点击对应项目的「查看命名空间」可以看到是哪些。'
       stat:

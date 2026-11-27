@@ -24,7 +24,7 @@
         <p class="mt-[4px] text-[#313238]">
           <span class="text-[24px] leading-[32px] font-semibold">{{ total.ns }}</span>
           <span class="ml-[6px] text-[12px] text-[#979BA5]">
-            {{ $t('cluster.sharedManage.overview.stat.clusterTotal', { num: namespaceList.length }) }}
+            {{ $t('cluster.sharedManage.overview.stat.clusterTotal', { num: validNamespaces.length }) }}
           </span>
         </p>
       </div>
@@ -214,11 +214,18 @@ const initSharedProjectList = async () => {
   }).catch(() => [] as IProject[]);
 };
 
-// 集群资源总量：不请求接口，按命名空间列表统计（所有已设置配额命名空间的 limit 之和）
-const clusterCpuTotal = computed(() => props.namespaceList.reduce(
+// 审批中（itsmTicketStatus 非空）的命名空间尚未真正创建，不参与统计
+const isPending = (ns: INativeNamespace) => !!ns.itsmTicketStatus;
+// 不可操作的命名空间（系统 / vcluster 等）不参与统计（与分配页口径一致）
+const isLocked = (ns: INativeNamespace) => ns.allocatable === false;
+// 参与统计的命名空间：排除审批中
+const validNamespaces = computed(() => props.namespaceList.filter(ns => !isPending(ns)));
+
+// 集群资源总量：不请求接口，按命名空间列表统计（所有已设置配额命名空间的 limit 之和，审批中不计入）
+const clusterCpuTotal = computed(() => validNamespaces.value.reduce(
   (acc, ns) => acc + parseCpu(ns.quota?.cpuLimits), 0,
 ));
-const clusterMemTotal = computed(() => props.namespaceList.reduce(
+const clusterMemTotal = computed(() => validNamespaces.value.reduce(
   (acc, ns) => acc + parseMemoryGiB(ns.quota?.memoryLimits), 0,
 ));
 
@@ -234,9 +241,6 @@ const formatNum = (num: number) => (Number.isInteger(num) ? num : num.toFixed(1)
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 const barWidth = (rate: number) => Math.min(Math.max(rate, 2), 100);
 
-// 锁定行不参与统计（与分配页口径一致，审批中后端返回 allocatable = false）
-const isLocked = (ns: INativeNamespace) => ns.allocatable === false;
-
 interface IUsageGroup {
   projectCode: string
   items: INativeNamespace[]
@@ -246,12 +250,13 @@ interface IUsageGroup {
   umem: number
 }
 
-// 按使用方项目聚合：排除未分配、集群所属项目自建、锁定命名空间
+// 按使用方项目聚合：排除未分配、集群所属项目自建、审批中、锁定命名空间
 const list = computed<IUsageGroup[]>(() => {
   const groups: Record<string, IUsageGroup> = {};
   props.namespaceList.forEach((ns) => {
     if (!ns.projectCode
       || ns.projectCode === curProject.value?.projectCode
+      || isPending(ns)
       || isLocked(ns)) return;
     const group = groups[ns.projectCode] || {
       projectCode: ns.projectCode,

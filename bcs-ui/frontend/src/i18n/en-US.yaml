@@ -1140,7 +1140,7 @@ cluster:
         all: All
         unassigned: Unassigned
         assigned: Assigned
-        locked: Unavailable
+        pending: Pending review
       placeholder:
         project: All assigned projects
         search: Search by namespace name
@@ -1241,7 +1241,7 @@ cluster:
         successMsg: 'Namespace {name} has been created for "{project}"'
       status:
         unallocatable: 'System / vcluster namespace, cannot be assigned'
-        pendingReview: ''
+        pendingReview: 'Pending review, currently unavailable'
     overview:
       noQuotaAlert: >-
         {num} assigned namespaces have no quota set; actual usage may exceed

@@ -176,16 +176,18 @@ const fetchNativeNamespaces = async () => {
   loading.value = false;
 };
 
-// 已分配给其他项目（归属项目非集群所属项目）的命名空间
+// 审批中（itsmTicketStatus 非空）的命名空间尚未真正创建，不参与顶部统计
+const isPending = (ns: INativeNamespace) => !!ns.itsmTicketStatus;
+// 已分配给其他项目（归属项目非集群所属项目、且不在审批中）的命名空间
 const assignedToOthers = computed(() => namespaceList.value
-  .filter(ns => ns.projectCode && ns.projectCode !== curProject.value?.projectCode));
+  .filter(ns => !isPending(ns) && ns.projectCode && ns.projectCode !== curProject.value?.projectCode));
 const assignedToOthersCount = computed(() => assignedToOthers.value.length);
 // 使用项目数（已分配命名空间归属项目去重）
 const usingProjectCount = computed(() => new Set(assignedToOthers.value.map(ns => ns.projectCode)).size);
-// 未分配（无归属且可操作）的命名空间数
+// 未分配（无归属且可操作）的命名空间数，审批中不计入
 // 兼容后端扩展字段 allocatable 未上线的场景：字段缺省视为可分配
 const unassignedCount = computed(() => namespaceList.value
-  .filter(ns => !ns.projectCode && ns.allocatable !== false).length);
+  .filter(ns => !isPending(ns) && !ns.projectCode && ns.allocatable !== false).length);
 
 // 切换到「命名空间分配」子页签（基本信息卡片「去分配」/ 共享设置「去回收」入口）
 // 同时定位到「未分配」分类；activeSub 由路由驱动，导航确认后页签自动切换

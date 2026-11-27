@@ -186,11 +186,12 @@ const handleSubmit = async () => {
     memoryLimits: `${mem.value}Gi`,
     memoryRequests: `${mem.value}Gi`,
   };
-  // 复用使用方创建命名空间接口：当前项目（集群所属项目）作为操作方
+  // 复用使用方创建命名空间接口：当前项目（集群所属项目）作为操作方，直接创建到所选归属项目下
   const result = await createdNamespace({
     $projectCode: curProject.value?.projectCode,
     $clusterId: props.clusterId,
     name: fullName.value,
+    targetProjectCode: target.value,
     quota,
     labels: [],
     annotations: [],
