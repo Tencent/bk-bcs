@@ -173,7 +173,7 @@ func SearchBusiness(ctx context.Context, username string, bizID string) (*Search
 		Debug: config.GlobalConf.CMDB.Debug,
 	}
 
-	headers, err := bkuser.GetAuthHeader(ctx)
+	headers, err := getAuthHeader(ctx)
 	if err != nil {
 		logging.Error("SearchBusiness get auth header failed, %s", err.Error())
 		return nil, errorx.NewRequestCMDBErr(err.Error())
@@ -291,7 +291,7 @@ func GetBusinessTopology(ctx context.Context, bizID string) ([]BusinessTopologyD
 		Debug: config.GlobalConf.CMDB.Debug,
 	}
 
-	headers, err := bkuser.GetAuthHeader(ctx)
+	headers, err := getAuthHeader(ctx)
 	if err != nil {
 		logging.Error("GetBusinessTopology get auth header failed, %s", err.Error())
 		return nil, errorx.NewRequestCMDBErr(err.Error())
@@ -352,7 +352,7 @@ func searchBusinessPage(ctx context.Context, start, limit int) (*SearchBusinessD
 		},
 		Debug: config.GlobalConf.CMDB.Debug,
 	}
-	headers, err := bkuser.GetAuthHeader(ctx)
+	headers, err := getAuthHeader(ctx)
 	if err != nil {
 		logging.Error("searchBusinessPage get auth header failed, %s", err.Error())
 		return nil, errorx.NewRequestCMDBErr(err.Error())
@@ -393,7 +393,7 @@ func searchBusinessByIds(ctx context.Context, condition string,
 		Debug: config.GlobalConf.CMDB.Debug,
 	}
 
-	headers, err := bkuser.GetAuthHeader(ctx)
+	headers, err := getAuthHeader(ctx)
 	if err != nil {
 		logging.Error("GetBusinessTopology get auth header failed, %s", err.Error())
 		return nil, errorx.NewRequestCMDBErr(err.Error())
@@ -414,6 +414,15 @@ func searchBusinessByIds(ctx context.Context, condition string,
 		return nil, fmt.Errorf("search business failed, code: %d, message: %s", resp.Code, resp.Message)
 	}
 	return resp.Data.Info, nil
+}
+
+// getAuthHeader 优先使用 cmdb.bkUsername，未配置时回退到 app.bkUsername
+func getAuthHeader(ctx context.Context) (map[string]string, error) {
+	loginName := config.GlobalConf.CMDB.BKUsername
+	if loginName == "" {
+		loginName = config.GlobalConf.App.BkUsername
+	}
+	return bkuser.GetAuthHeaderWithUser(ctx, loginName)
 }
 
 func getSupplierAccount() string {

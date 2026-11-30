@@ -88,6 +88,36 @@ func TestListAllBusinessesPaginated(t *testing.T) {
 	assert.Equal(t, int64(2), list[1].BKBizID)
 }
 
+func TestSearchBusinessBkUsername(t *testing.T) {
+	cases := []struct {
+		name     string
+		cmdbUser string
+		appUser  string
+		want     string
+	}{
+		{name: "use cmdb bkUsername", cmdbUser: "cmdb-user", appUser: "app-user", want: "cmdb-user"},
+		{name: "fallback to app bkUsername", cmdbUser: "", appUser: "app-user", want: "app-user"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			var gotAuth map[string]string
+			ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				_ = json.Unmarshal([]byte(r.Header.Get("X-Bkapi-Authorization")), &gotAuth)
+				_, _ = w.Write([]byte(`{"code": 0, "data": {"count": 1, "info": [{"bk_biz_id": 1}]}}`))
+			}))
+			defer ts.Close()
+
+			svcConfig.GlobalConf = &svcConfig.ProjectConfig{
+				CMDB: svcConfig.CMDBConfig{Host: ts.URL, Timeout: 5, BKUsername: c.cmdbUser},
+				App:  svcConfig.AppConfig{Code: "c", Secret: "s", BkUsername: c.appUser},
+			}
+			_, err := SearchBusiness(context.Background(), "", bizID)
+			require.NoError(t, err)
+			assert.Equal(t, c.want, gotAuth["bk_username"])
+		})
+	}
+}
+
 func TestListAllBusinessesError(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`{"code":1,"message":"cmdb down"}`))

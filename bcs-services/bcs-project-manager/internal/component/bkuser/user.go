@@ -122,9 +122,14 @@ func GetBkUserNameByTenantLoginName(ctx context.Context, tenantId, loginName str
 
 // GetAuthHeader 获取蓝鲸网关通用认证头
 func GetAuthHeader(ctx context.Context) (map[string]string, error) {
+	return GetAuthHeaderWithUser(ctx, config.GlobalConf.App.BkUsername)
+}
+
+// GetAuthHeaderWithUser 使用指定的 loginName 获取蓝鲸网关通用认证头
+func GetAuthHeaderWithUser(ctx context.Context, loginName string) (map[string]string, error) {
 	var (
 		tenantId   = tenant.GetTenantIdFromContext(ctx)
-		bkUserName = config.GlobalConf.App.BkUsername
+		bkUserName = loginName
 	)
 
 	// 开启租户功能（单租户或多租户）时通过 loginName 获取租户下的 bkUserName
@@ -136,7 +141,7 @@ func GetAuthHeader(ctx context.Context) (map[string]string, error) {
 		bkUserName = userName
 
 		logging.Info("GetAuthHeader get bkUserName by tenant, tenantId: %s, loginName: %s, bkUserName: %s",
-			tenantId, config.GlobalConf.App.BkUsername, bkUserName)
+			tenantId, loginName, bkUserName)
 	}
 
 	return map[string]string{
