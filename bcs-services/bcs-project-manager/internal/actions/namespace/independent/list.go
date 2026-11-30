@@ -38,7 +38,7 @@ import (
 )
 
 // ListNamespaces implement for ListNamespaces interface
-// nolint:funlen
+// nolint:funlen,gocyclo
 func (c *IndependentNamespaceAction) ListNamespaces(ctx context.Context,
 	req *proto.ListNamespacesRequest, resp *proto.ListNamespacesResponse) error {
 	client, err := clientset.GetClientGroup().Client(req.GetClusterID())

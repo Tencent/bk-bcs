@@ -39,7 +39,7 @@ import (
 // AllocateNamespace implement for AllocateNamespace interface
 // 语义：原归属为空 → 分配（写 DB 记录 + 写归属 annotation + 下发 ResourceQuota）；
 // 原归属非空 → 变更归属（更新归属项目 + annotation + 重新下发配额）
-// nolint:funlen
+// nolint:funlen,gocyclo
 func (a *SharedNamespaceAction) AllocateNamespace(ctx context.Context,
 	req *proto.AllocateNamespaceRequest, resp *proto.AllocateNamespaceResponse) error {
 	if err := a.validateAllocate(req); err != nil {

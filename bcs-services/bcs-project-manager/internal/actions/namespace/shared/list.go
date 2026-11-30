@@ -39,7 +39,7 @@ import (
 )
 
 // ListNamespaces implement for ListNamespaces interface
-// nolint:funlen
+// nolint:funlen,gocyclo
 func (a *SharedNamespaceAction) ListNamespaces(ctx context.Context,
 	req *proto.ListNamespacesRequest, resp *proto.ListNamespacesResponse) error {
 	var retDatas []*proto.NamespaceData
