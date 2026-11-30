@@ -1356,7 +1356,7 @@ message RecycleNamespaceRequest {
   }, (validate.rules).string = {max_len: 63, pattern: "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"}];
   bool deleteQuota = 4[(grpc.gateway.protoc_gen_swagger.options.openapiv2_field) = {
     title: "deleteQuota",
-    description: "是否同时删除命名空间中的 ResourceQuota, 默认 true"
+    description: "是否同时删除命名空间中的 ResourceQuota, 不勾选则保留"
   }];
 }
 
