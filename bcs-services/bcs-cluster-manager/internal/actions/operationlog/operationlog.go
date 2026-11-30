@@ -53,6 +53,11 @@ func (ua *ListOperationLogsAction) validate() error {
 		return err
 	}
 
+	// 必须至少指定 projectID 或 clusterID 之一，且两者同时传入时需归属一致。
+	if ua.req.GetProjectID() == "" && ua.req.GetClusterID() == "" {
+		return fmt.Errorf("projectID or clusterID is required")
+	}
+
 	if ua.req.GetProjectID() != "" && ua.req.GetClusterID() != "" {
 		cluster, err := ua.model.GetCluster(ua.ctx, ua.req.GetClusterID())
 		if err != nil {

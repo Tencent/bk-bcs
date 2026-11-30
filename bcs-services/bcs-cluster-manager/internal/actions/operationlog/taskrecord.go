@@ -15,6 +15,7 @@ package operationlog
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/Tencent/bk-bcs/bcs-common/common/blog"
 	"github.com/Tencent/bk-bcs/bcs-common/pkg/odm/operator"
@@ -59,6 +60,11 @@ func NewTaskRecordsAction(model store.ClusterManagerModel) *TaskRecordsAction {
 func (ua *TaskRecordsAction) validate() error {
 	if err := ua.req.Validate(); err != nil {
 		return err
+	}
+
+	// 必须显式指定 TaskID 才能查询对应任务记录。
+	if ua.req.GetTaskID() == "" {
+		return fmt.Errorf("taskID is required")
 	}
 
 	return nil

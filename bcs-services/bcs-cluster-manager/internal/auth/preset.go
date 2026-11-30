@@ -126,7 +126,6 @@ var NoAuthMethod = []string{
 	"ClusterManager.ListBKCloud",
 	"ClusterManager.ListCCTopology", // 集群id非必须
 	"ClusterManager.GetInnerTemplateValues",
-	"ClusterManager.DebugBkSopsTask",
 	"ClusterManager.Health",
 
 	"ClusterManager.VerifyCloudAccount",
