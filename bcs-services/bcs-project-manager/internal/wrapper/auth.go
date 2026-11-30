@@ -215,10 +215,10 @@ func CheckUserPerm(ctx context.Context, req server.Request, user middleauth.Auth
 	// 用集群所属项目回填 ProjectID 后再走IAM校验，避免空projectID校验失败
 	if resourceID.ProjectID == "" && resourceID.ClusterID != "" &&
 		stringx.StringInSlice(req.Method(), ClusterViewEndpoints) {
-		cluster, err := clustermanager.GetCluster(ctx, resourceID.ClusterID, true)
-		if err != nil {
+		cluster, cErr := clustermanager.GetCluster(ctx, resourceID.ClusterID, true)
+		if cErr != nil {
 			logging.Error("get cluster %s from cluster-manager failed, err: %s",
-				resourceID.ClusterID, err.Error())
+				resourceID.ClusterID, cErr.Error())
 			return false, errorx.NewReadableErr(errorx.PermDeniedErr, "校验用户权限失败")
 		}
 		resourceID.ProjectID = cluster.GetProjectID()

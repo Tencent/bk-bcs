@@ -39,9 +39,10 @@ import (
 // AllocateNamespace implement for AllocateNamespace interface
 // 语义：原归属为空 → 分配（写 DB 记录 + 写归属 annotation + 下发 ResourceQuota）；
 // 原归属非空 → 变更归属（更新归属项目 + annotation + 重新下发配额）
+// nolint:funlen
 func (a *SharedNamespaceAction) AllocateNamespace(ctx context.Context,
 	req *proto.AllocateNamespaceRequest, resp *proto.AllocateNamespaceResponse) error {
-	if err := a.validateAllocate(ctx, req); err != nil {
+	if err := a.validateAllocate(req); err != nil {
 		return err
 	}
 	cluster, err := clustermanager.GetCluster(ctx, req.GetClusterID(), true)
@@ -64,8 +65,8 @@ func (a *SharedNamespaceAction) AllocateNamespace(ctx context.Context,
 		logging.Error("get target project %s failed, err: %s", req.GetTargetProjectCode(), err.Error())
 		return errorx.NewReadableErr(errorx.ProjectNotExistsErr, "目标归属项目不存在")
 	}
-	if err := a.checkProjectInSharedRanges(cluster, targetProject); err != nil {
-		return err
+	if rErr := a.checkProjectInSharedRanges(cluster, targetProject); rErr != nil {
+		return rErr
 	}
 
 	client, err := clientset.GetClientGroup().Client(req.GetClusterID())
@@ -208,7 +209,7 @@ func (a *SharedNamespaceAction) AllocateNamespace(ctx context.Context,
 
 // validateAllocate 校验分配请求的基础参数
 // Q4：配额可选——未指定时已有配额的命名空间保留原配额；指定时校验格式与 request = limit
-func (a *SharedNamespaceAction) validateAllocate(ctx context.Context, req *proto.AllocateNamespaceRequest) error {
+func (a *SharedNamespaceAction) validateAllocate(req *proto.AllocateNamespaceRequest) error {
 	if req.GetQuota() != nil {
 		if err := quotautils.ValidateResourceQuota(req.Quota); err != nil {
 			return err
@@ -305,8 +306,8 @@ func applyResourceQuota(ctx context.Context, clusterID, namespace string, quota 
 	}
 	k8sQuota.SetName(namespace)
 	k8sQuota.SetNamespace(namespace)
-	if err := quotautils.LoadFromProto(k8sQuota, quota); err != nil {
-		logging.Error("load resource quota from proto failed, err: %s", err.Error())
+	if lErr := quotautils.LoadFromProto(k8sQuota, quota); lErr != nil {
+		logging.Error("load resource quota from proto failed, err: %s", lErr.Error())
 		return errorx.NewParamErr("invalid quota")
 	}
 	existing, err := client.CoreV1().ResourceQuotas(namespace).Get(ctx, namespace, metav1.GetOptions{})

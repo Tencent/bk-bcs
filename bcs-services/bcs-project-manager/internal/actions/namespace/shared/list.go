@@ -39,6 +39,7 @@ import (
 )
 
 // ListNamespaces implement for ListNamespaces interface
+// nolint:funlen
 func (a *SharedNamespaceAction) ListNamespaces(ctx context.Context,
 	req *proto.ListNamespacesRequest, resp *proto.ListNamespacesResponse) error {
 	var retDatas []*proto.NamespaceData
@@ -142,16 +143,17 @@ func (a *SharedNamespaceAction) ListNamespaces(ctx context.Context,
 		if id, ok := projectCache[code]; ok {
 			return id
 		}
-		p, err := a.model.GetProject(ctx, code)
-		if err != nil {
-			logging.Error("get project %s failed, err: %s", code, err.Error())
+		p, pErr := a.model.GetProject(ctx, code)
+		if pErr != nil {
+			logging.Error("get project %s failed, err: %s", code, pErr.Error())
 			projectCache[code] = ""
 			return ""
 		}
 		projectCache[code] = p.ProjectID
 		return p.ProjectID
 	}
-	list, err := loadRetDatasFromCluster(ctx, req.ClusterID, namespaces, variablesMap, quotaMap, otherQuotasMap, existns, dbRecords, getProjectID)
+	list, err := loadRetDatasFromCluster(ctx, req.ClusterID, namespaces, variablesMap, quotaMap,
+		otherQuotasMap, existns, dbRecords, getProjectID)
 	if err != nil {
 		return err
 	}
