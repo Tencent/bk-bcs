@@ -36,8 +36,11 @@ stages:
           - checkout: self
             name: 拉取代码
           - run: |
-              wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s v1.61.0
-              mv ./bin/golangci-lint /usr/bin/golangci-lint
               cd ${{ matrix.dirs }}
               go mod tidy
+              # golangci-lint 要求自身构建所用 Go 版本 >= 模块 go 指令版本，官方预编译二进制的 Go 版本固定，
+              # 因此按模块实际使用的工具链（go env GOVERSION，会遵循 go.mod 自动切换）从源码安装
+              GOTOOLCHAIN="$(go env GOVERSION)+auto" GOBIN=/usr/bin \
+                go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+              golangci-lint version
               CGO_ENABLED=0 golangci-lint run

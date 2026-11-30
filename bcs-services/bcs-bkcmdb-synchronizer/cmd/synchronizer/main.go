@@ -76,6 +76,11 @@ func init() {
 	if err := common.DecryptCMOption(BkcmdbSynchronizerOption); err != nil {
 		blog.Fatalf("load config failed, err: %s", err.Error())
 	}
+
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if err := common.InitFromKMS(BkcmdbSynchronizerOption); err != nil {
+		blog.Fatalf("init config from kms failed, err: %s", err.Error())
+	}
 }
 
 func main() {

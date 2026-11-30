@@ -180,6 +180,11 @@ func (c *Configurations) ReadFrom(content []byte) error {
 
 	c.applyEnvDefaults()
 
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err = c.initFromKMS(); err != nil {
+		return err
+	}
+
 	if e := c.init(); e != nil {
 		return err
 	}

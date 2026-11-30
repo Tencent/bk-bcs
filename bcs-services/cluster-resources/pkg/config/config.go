@@ -105,6 +105,8 @@ func LoadConf(filePath string) (*ClusterResourcesConf, error) {
 		conf.initServerAddress,
 		// 初始化 AuthToken
 		conf.initAuthToken,
+		// 启用 KMS 时用 KMS 中的凭据覆盖，须在环境变量兜底（含 initMongo、initAuthToken）之后、initIAM 之前
+		conf.initFromKMS,
 		// 初始化 jwt 公钥
 		conf.initJWTPubKey,
 		// 初始化 iam

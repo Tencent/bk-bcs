@@ -288,6 +288,10 @@ func LoadConfig(filePath string) (*ProjectConfig, error) {
 	confLocal.initServerAddress()
 	// 初始化mongo password
 	confLocal.initFromEnv()
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err = confLocal.initFromKMS(); err != nil {
+		return nil, err
+	}
 	// 用于后续的使用
 	GlobalConf = confLocal
 	return confLocal, nil

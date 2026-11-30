@@ -91,6 +91,10 @@ func parseConfig(op *options.UserManagerOptions) (*config.UserMgrConfig, error) 
 	userMgrConfig.InsecurePort = op.InsecurePort
 	userMgrConfig.LocalIp = op.LocalIP
 	userMgrConfig.MetricPort = op.MetricPort
+	// 启用 KMS 时用 KMS 中的 token 覆盖，须在使用 BootStrapUsers / BcsAPI 之前
+	if err := options.OverrideBCSTokensFromKMS(op); err != nil {
+		return nil, err
+	}
 	userMgrConfig.BootStrapUsers = op.BootStrapUsers
 	userMgrConfig.PeerToken = op.PeerToken
 	userMgrConfig.PermissionSwitch = op.PermissionSwitch
@@ -112,6 +116,10 @@ func parseConfig(op *options.UserManagerOptions) (*config.UserMgrConfig, error) 
 		return nil, fmt.Errorf("error decrypting db config and exit: %s", err.Error())
 	}
 	userMgrConfig.DSN = string(dsn)
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if err = options.OverrideMySQLDSNFromKMS(&userMgrConfig.DSN); err != nil {
+		return nil, err
+	}
 
 	redisDSN, err := encrypt.DesDecryptFromBase([]byte(op.RedisDSN))
 	if err != nil {
@@ -126,6 +134,10 @@ func parseConfig(op *options.UserManagerOptions) (*config.UserMgrConfig, error) 
 			return nil, fmt.Errorf("error parsing redis config and exit: %s", aErr.Error())
 		}
 		userMgrConfig.RedisConfig = redisConfig
+	}
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if err = options.OverrideRedisFromKMS(&userMgrConfig.RedisDSN, &userMgrConfig.RedisConfig.Password); err != nil {
+		return nil, err
 	}
 
 	userMgrConfig.VerifyClientTLS = op.VerifyClientTLS
@@ -166,6 +178,10 @@ func parseConfig(op *options.UserManagerOptions) (*config.UserMgrConfig, error) 
 	}
 
 	userMgrConfig.EtcdConfig = op.Etcd
+	// 启用 KMS 时用 KMS 中的凭据覆盖，iam app_secret 在配置中为明文
+	if err = options.OverrideAppSecretFromKMS(options.KMSInstancesIAM, &op.IAMConfig.AppSecret); err != nil {
+		return nil, err
+	}
 	userMgrConfig.IAMConfig = op.IAMConfig
 	if err = parseCmdbConfig(op, userMgrConfig); err != nil {
 		return nil, err
@@ -183,6 +199,12 @@ func parseCmdbConfig(op *options.UserManagerOptions, userMgrConfig *config.UserM
 			return fmt.Errorf("error decrypting cmdb app secret, %s", err.Error())
 		}
 		cmdbCfg.AppSecret = string(appSecret)
+	}
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if cmdbCfg.Enable {
+		if err := options.OverrideAppSecretFromKMS(options.KMSInstancesCmdb, &cmdbCfg.AppSecret); err != nil {
+			return err
+		}
 	}
 	userMgrConfig.Cmdb = cmdbCfg
 	return nil

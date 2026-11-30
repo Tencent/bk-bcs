@@ -82,6 +82,12 @@ Basic Commands (Beginner):
 				bcro.BkAppSecret = os.Getenv("bkAppSecret")
 			}
 
+			// 启用 KMS 时用 KMS 中的 token 覆盖，chart 中两个 token 取同一个值
+			if err := overrideBCSTokenFromKMS(kmsInstancesReporter,
+				&bcro.BcsGatewayToken, &bcro.BcsClusterManagerToken); err != nil {
+				klog.Fatalf("init token from kms failed: %s", err.Error())
+			}
+
 			CheckErr(Complete(cmd, args))
 
 			err := Run()
@@ -104,7 +110,7 @@ func run(ctx context.Context) {
 	pprof.Register(r)
 	go func() {
 		if err := r.Run(":6216"); err != nil {
-			klog.Fatalf(err.Error())
+			klog.Fatalf("%s", err.Error())
 		}
 	}()
 
@@ -161,14 +167,14 @@ func run(ctx context.Context) {
 func Execute() {
 	err := rootCmd.Execute()
 	if err != nil {
-		klog.Fatalf(err.Error())
+		klog.Fatalf("%s", err.Error())
 	}
 }
 
 // CheckErr check err
 func CheckErr(err error) {
 	if err != nil {
-		klog.Fatalf(err.Error())
+		klog.Fatalf("%s", err.Error())
 	}
 }
 
@@ -235,17 +241,17 @@ func getClusters() {
 		bcsClusterConfigList, err := GetClusterConfigFromBCS(bcro.BcsClusterManagerToken,
 			bcro.BcsClusterManagerApiserver, bcro.BcsGatewayApiserver, bcro.BcsGatewayToken, selecterMap, bcro.ExcludeProjectIDs, clusterConfigList)
 		if err != nil {
-			klog.Fatalf(err.Error())
+			klog.Fatalf("%s", err.Error())
 		}
 		clusterConfigList = bcsClusterConfigList
 	}
 
 	// 从文件夹获取kubeconfig的配置
 	if bcro.KubeConfigDir != "" {
-		klog.Infof(bcro.KubeConfigDir)
+		klog.Infof("%s", bcro.KubeConfigDir)
 		fileClusterConfigList, err := GetClusterInfo(bcro.KubeConfigDir, clusterConfigList)
 		if err != nil {
-			klog.Fatalf(err.Error())
+			klog.Fatalf("%s", err.Error())
 		}
 		klog.Infof("fileClusterConfigList: %v", fileClusterConfigList)
 		for key, value := range fileClusterConfigList {
@@ -616,7 +622,7 @@ func GetClusterConfig(clusterID string, config *rest.Config) (*pluginmanager.Clu
 	err = checkMetricAPI(clusterConfig)
 	if err != nil {
 		clusterConfig.MetricSet = nil
-		klog.Errorf(err.Error())
+		klog.Errorf("%s", err.Error())
 	}
 
 	return clusterConfig, nil

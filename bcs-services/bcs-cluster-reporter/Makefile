@@ -8,7 +8,7 @@ export REPO_ROOT := $(shell git rev-parse --show-toplevel)
 default: build
 
 build:
-	go build -o ./bin/bcs-cluster-reporter ./cmd/reporter/main.go
+	go build -o ./bin/bcs-cluster-reporter ./cmd/reporter
 	go build -o ./bin/bcs-nodeagent ./cmd/nodeagent/main.go
 
 push:

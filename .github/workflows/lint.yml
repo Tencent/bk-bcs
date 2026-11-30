@@ -16,9 +16,10 @@ jobs:
         with:
           modules: bcs-services/bcs-webconsole
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/bcs-webconsole
   bcs-monitor:
@@ -36,9 +37,10 @@ jobs:
         with:
           modules: bcs-services/bcs-monitor
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/bcs-monitor
   bcs-cluster-manager:
@@ -56,9 +58,10 @@ jobs:
         with:
           modules: bcs-services/bcs-cluster-manager
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.54.2
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/bcs-cluster-manager
   bcs-helm-manager:
@@ -76,9 +79,10 @@ jobs:
         with:
           modules: bcs-services/bcs-helm-manager
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/bcs-helm-manager
   bcs-project-manager:
@@ -96,10 +100,11 @@ jobs:
         with:
           modules: bcs-services/bcs-project-manager
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
-          args: --timeout=30m --out-format=colored-line-number
+          version: v1.64.8
+          install-mode: goinstall
+          args: --timeout=30m
           working-directory: bcs-services/bcs-project-manager
   bcs-user-manager:
     name: bcs-user-manager
@@ -116,10 +121,11 @@ jobs:
         with:
           modules: bcs-services/bcs-user-manager
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.54.2
-          args: --timeout=30m --out-format=colored-line-number
+          version: v1.64.8
+          install-mode: goinstall
+          args: --timeout=30m
           working-directory: bcs-services/bcs-user-manager
   bcs-cluster-resources:
     name: bcs-cluster-resources
@@ -136,9 +142,10 @@ jobs:
         with:
           modules: bcs-services/cluster-resources
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/cluster-resources
   bcs-platform-manager:
@@ -156,9 +163,10 @@ jobs:
         with:
           modules: bcs-services/bcs-platform-manager
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-services/bcs-platform-manager
 
@@ -177,9 +185,10 @@ jobs:
         with:
           modules: bcs-common/common/task
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v3
+        uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61.0
+          version: v1.64.8
+          install-mode: goinstall
           args: --timeout=30m
           working-directory: bcs-common/common/task
       - name: Test

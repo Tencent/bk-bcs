@@ -110,6 +110,10 @@ func main() { // nolint
 	if err != nil {
 		blog.Fatalf("scan config failed, err %s", err.Error())
 	}
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err = opt.InitFromKMS(); err != nil {
+		blog.Fatalf("init config from kms failed, err %s", err.Error())
+	}
 
 	blog.InitLogs(bcsconf.LogConfig{
 		LogDir:          opt.BcsLog.LogDir,

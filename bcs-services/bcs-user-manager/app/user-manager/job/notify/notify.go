@@ -93,9 +93,14 @@ func NewTokenNotify(op *options.UserManagerOptions) (TokenNotify, error) {
 		return nil, err
 	}
 
-	appSecret, err := encrypt.DesDecryptFromBase([]byte(op.TokenNotify.ESBConfig.AppSecret))
+	decrypted, err := encrypt.DesDecryptFromBase([]byte(op.TokenNotify.ESBConfig.AppSecret))
 	if err != nil {
 		return nil, fmt.Errorf("error decrypting app secret, %s", err.Error())
+	}
+	appSecret := string(decrypted)
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if err = options.OverrideAppSecretFromKMS(options.KMSInstancesTokenNotify, &appSecret); err != nil {
+		return nil, err
 	}
 	return &tokenNotify{
 		emailTitle:     op.TokenNotify.EmailTitle,
@@ -103,7 +108,7 @@ func NewTokenNotify(op *options.UserManagerOptions) (TokenNotify, error) {
 		rtxTitle:       op.TokenNotify.RtxTitle,
 		rtxContent:     op.TokenNotify.RtxContent,
 		appCode:        op.TokenNotify.ESBConfig.AppCode,
-		appSecret:      string(appSecret),
+		appSecret:      appSecret,
 		apiHost:        op.TokenNotify.ESBConfig.APIHost,
 		sendEmailPath:  op.TokenNotify.ESBConfig.SendEmailPath,
 		sendRtxPath:    op.TokenNotify.ESBConfig.SendRtxPath,

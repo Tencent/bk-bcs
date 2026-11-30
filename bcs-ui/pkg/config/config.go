@@ -143,6 +143,11 @@ func (c *Configuration) ReadFrom(content []byte) error {
 		c.Etcd.Endpoints = BCS_ETCD_HOST
 	}
 
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err := c.initFromKMS(); err != nil {
+		return err
+	}
+
 	if err := c.init(); err != nil {
 		return err
 	}

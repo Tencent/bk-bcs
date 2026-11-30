@@ -1,10 +1,11 @@
 module github.com/Tencent/bk-bcs/bcs-services/bcs-cluster-reporter
 
-go 1.22.0
+go 1.25.0
 
 replace (
-	github.com/prometheus/common => github.com/prometheus/common v0.42.0
 	// 引用 release-1.18-fix-go 分支，主要改动移除pilot/pkg/xds/fake.go 修复go1.21+编译问题
+	github.com/Tencent/bk-bcs/bcs-common/common/kms => ../../bcs-common/common/kms
+	github.com/prometheus/common => github.com/prometheus/common v0.42.0
 	istio.io/istio => github.com/silenceper/istio v0.0.0-20250527074856-9dba4a758551
 	k8s.io/api => k8s.io/api v0.27.3
 	k8s.io/apimachinery => k8s.io/apimachinery v0.27.3
@@ -15,6 +16,7 @@ replace (
 
 require (
 	github.com/PuerkitoBio/goquery v1.9.2
+	github.com/Tencent/bk-bcs/bcs-common/common/kms v0.0.0
 	github.com/Tencent/bk-bcs/bcs-services/bcs-cluster-manager v0.0.0-20240913071335-8812bb30f497
 	github.com/beevik/ntp v1.4.1
 	github.com/containerd/containerd v1.7.11
@@ -36,8 +38,8 @@ require (
 	github.com/spf13/pflag v1.0.5
 	github.com/spf13/viper v1.15.0
 	github.com/vishvananda/netlink v1.2.1-beta.2
-	golang.org/x/net v0.26.0
-	golang.org/x/sys v0.21.0
+	golang.org/x/net v0.49.0
+	golang.org/x/sys v0.41.0
 	gopkg.in/yaml.v2 v2.4.0
 	helm.sh/helm/v3 v3.13.3
 	istio.io/api v0.0.0-20231206023236-e7cadb36da57
@@ -98,6 +100,7 @@ require (
 	github.com/Masterminds/squirrel v1.5.4 // indirect
 	github.com/Microsoft/hcsshim v0.12.3 // indirect
 	github.com/StackExchange/wmi v1.2.1 // indirect
+	github.com/TencentBlueKing/bk-kms-sdk/go v1.0.0 // indirect
 	github.com/andybalholm/cascadia v1.3.2 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.0 // indirect
 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
@@ -125,6 +128,7 @@ require (
 	github.com/docker/go-metrics v0.0.1 // indirect
 	github.com/docker/go-units v0.5.0 // indirect
 	github.com/emicklei/go-restful/v3 v3.11.0 // indirect
+	github.com/emmansun/gmsm v0.41.1 // indirect
 	github.com/envoyproxy/go-control-plane v0.12.0 // indirect
 	github.com/envoyproxy/protoc-gen-validate v1.0.4 // indirect
 	github.com/evanphx/json-patch v5.7.0+incompatible // indirect
@@ -269,15 +273,15 @@ require (
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.26.0 // indirect
 	golang.org/x/arch v0.8.0 // indirect
-	golang.org/x/crypto v0.24.0 // indirect
+	golang.org/x/crypto v0.48.0 // indirect
 	golang.org/x/exp v0.0.0-20231214170342-aacd6d4b4611 // indirect
-	golang.org/x/mod v0.17.0 // indirect
+	golang.org/x/mod v0.32.0 // indirect
 	golang.org/x/oauth2 v0.21.0 // indirect
-	golang.org/x/sync v0.7.0 // indirect
-	golang.org/x/term v0.21.0 // indirect
-	golang.org/x/text v0.16.0 // indirect
+	golang.org/x/sync v0.19.0 // indirect
+	golang.org/x/term v0.40.0 // indirect
+	golang.org/x/text v0.34.0 // indirect
 	golang.org/x/time v0.5.0 // indirect
-	golang.org/x/tools v0.21.1-0.20240508182429-e35e4ccd0d2d // indirect
+	golang.org/x/tools v0.41.0 // indirect
 	gomodules.xyz/jsonpatch/v3 v3.0.1 // indirect
 	gomodules.xyz/orderedmap v0.1.0 // indirect
 	google.golang.org/api v0.160.0 // indirect

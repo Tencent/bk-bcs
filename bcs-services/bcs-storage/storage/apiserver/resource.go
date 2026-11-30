@@ -296,6 +296,10 @@ func (a *APIResource) parseMongodb(key string, dbConf *conf.Config) error {
 		realPwd, _ := encrypt.DesDecryptFromBase([]byte(password))
 		password = string(realPwd)
 	}
+	// 启用 KMS 时用 KMS 中的凭据覆盖，KMS 中为明文，须在解密之后
+	if err = overrideMongoFromKMS(kmsMongoInstances(key), &username, &password); err != nil {
+		return err
+	}
 
 	mongoOptions := &mongo.Options{
 		Hosts:                 strings.Split(address, ","),

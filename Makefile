@@ -293,7 +293,7 @@ cluster-manager:pre tongsuo
 cluster-reporter:
 	mkdir -p ${PACKAGEPATH}/bcs-services/bcs-cluster-reporter
 	cp -R ${BCS_CONF_SERVICES_PATH}/bcs-cluster-reporter/* ${PACKAGEPATH}/bcs-services/bcs-cluster-reporter/
-	cd ${BCS_SERVICES_PATH}/bcs-cluster-reporter/cmd/reporter && go mod tidy && go build ${LDFLAG} -o ${WORKSPACE}/${PACKAGEPATH}/bcs-services/bcs-cluster-reporter/bcs-cluster-reporter ./main.go
+	cd ${BCS_SERVICES_PATH}/bcs-cluster-reporter/cmd/reporter && go mod tidy && go build ${LDFLAG} -o ${WORKSPACE}/${PACKAGEPATH}/bcs-services/bcs-cluster-reporter/bcs-cluster-reporter .
 
 nodeagent:
 	mkdir -p ${PACKAGEPATH}/bcs-services/bcs-nodeagent

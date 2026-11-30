@@ -160,7 +160,21 @@ func (c *Configuration) ReadFrom(content []byte) error {
 		return err
 	}
 
-	// 添加环境变量
+	c.fillFromEnv()
+
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err := c.initFromKMS(); err != nil {
+		return err
+	}
+
+	if err := c.init(); err != nil {
+		return err
+	}
+	return nil
+}
+
+// fillFromEnv 配置项为空时使用环境变量兜底
+func (c *Configuration) fillFromEnv() {
 	if c.Base.AppCode == "" {
 		c.Base.AppCode = BK_APP_CODE
 	}
@@ -219,11 +233,6 @@ func (c *Configuration) ReadFrom(content []byte) error {
 	if c.BKLog.BKBaseEntrypoint == "" {
 		c.BKLog.BKBaseEntrypoint = BK_BASE_HOST
 	}
-
-	if err := c.init(); err != nil {
-		return err
-	}
-	return nil
 }
 
 // ReadFromViper : read from viper

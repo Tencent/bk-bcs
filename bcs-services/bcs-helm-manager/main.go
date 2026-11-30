@@ -81,6 +81,10 @@ func main() {
 	if err = config.Scan(opt); err != nil {
 		blog.Fatalf("scan config failed, %s", err.Error())
 	}
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	if err = opt.InitFromKMS(); err != nil {
+		blog.Fatalf("init config from kms failed, %s", err.Error())
+	}
 
 	// addons 动态配置
 	addonsConf, _ := microCfg.NewConfig()

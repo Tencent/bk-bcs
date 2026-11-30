@@ -74,7 +74,8 @@ func getQueueCommonOptions(key string, queueConf *conf.Config) (*msgqueue.Common
 	}
 
 	address := queueConf.Read(key, "Address")
-	newAddress, err := transQueueAddressPwd(address)
+	// 启用 KMS 时用 KMS 中的凭据覆盖
+	newAddress, err := resolveQueueAddress(address)
 	if err != nil {
 		return nil, err
 	}
