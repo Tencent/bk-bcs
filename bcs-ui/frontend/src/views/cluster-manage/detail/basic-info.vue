@@ -35,7 +35,15 @@
           {{ clusterVersion }}
         </bk-form-item>
         <bk-form-item label="API Server">
-          {{ clusterData.extraInfo?.apiServer || '--' }}
+          <template v-if="apiServerList.length">
+            <div
+              v-for="(server, index) in apiServerList"
+              :key="index"
+              class="break-all leading-[20px] py-[6px]">
+              {{ server }}
+            </div>
+          </template>
+          <span v-else>--</span>
         </bk-form-item>
         <bk-form-item
           :label="$t('cluster.detail.label.tkeID')"
@@ -376,6 +384,11 @@ export default defineComponent({
       return clusterData.value?.provider;
     });
     const clusterType = computed(() => getClusterTypeName(clusterData.value, isFromCurProject.value));
+    // 多个 API Server 地址按行展示，避免长串拼接导致溢出
+    const apiServerList = computed(() => String(clusterData.value?.extraInfo?.apiServer || '')
+      .split(/[,;\r\n]+/)
+      .map(item => item.trim())
+      .filter(Boolean));
     // 是否可编辑
     const editable = computed(() => clusterData.value.status === 'RUNNING' && (!clusterData.value.is_shared || isFromCurProject.value));
     // 当前项目集群
@@ -592,6 +605,7 @@ export default defineComponent({
       handleBeforeClose,
       CLUSTER_ENV,
       clusterType,
+      apiServerList,
       clusterProvider,
       getClusterImportCategory,
       LABEL_KEY_REGEXP,
