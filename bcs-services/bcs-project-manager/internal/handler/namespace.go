@@ -21,6 +21,7 @@ import (
 	spb "google.golang.org/protobuf/types/known/structpb"
 
 	na "github.com/Tencent/bk-bcs/bcs-services/bcs-project-manager/internal/actions/namespace"
+	"github.com/Tencent/bk-bcs/bcs-services/bcs-project-manager/internal/actions/namespace/shared"
 	"github.com/Tencent/bk-bcs/bcs-services/bcs-project-manager/internal/auth"
 	"github.com/Tencent/bk-bcs/bcs-services/bcs-project-manager/internal/logging"
 	"github.com/Tencent/bk-bcs/bcs-services/bcs-project-manager/internal/store"
@@ -73,6 +74,11 @@ func (p *NamespaceHandler) CreateNamespace(ctx context.Context,
 	authUser := tenant.GetAuthAndTenantInfoFromCtx(ctx)
 	ctx = tenant.WithTenantIdFromContext(ctx, authUser.ResourceTenantId)
 
+	// 共享集群管理页创建：显式指定归属项目时，由集群所属项目免审批直建并写入归属
+	if req.GetTargetProjectCode() != "" {
+		sharedAction := shared.NewSharedNamespaceAction(p.model)
+		return sharedAction.CreateNamespace(ctx, req, resp)
+	}
 	action, err := na.NewNamespaceFactory(p.model).Action(ctx, req.GetClusterID(), req.GetProjectCode())
 	if err != nil {
 		logging.Error("get namespace client for cluster %s from client factory failed, err: %s",
@@ -80,6 +86,38 @@ func (p *NamespaceHandler) CreateNamespace(ctx context.Context,
 		return err
 	}
 	return action.CreateNamespace(ctx, req, resp)
+}
+
+// AllocateNamespace implement for AllocateNamespace interface
+func (p *NamespaceHandler) AllocateNamespace(ctx context.Context,
+	req *proto.AllocateNamespaceRequest, resp *proto.AllocateNamespaceResponse) error {
+
+	authUser := tenant.GetAuthAndTenantInfoFromCtx(ctx)
+	ctx = tenant.WithTenantIdFromContext(ctx, authUser.ResourceTenantId)
+
+	action, err := na.NewNamespaceFactory(p.model).ActionForAllocate(ctx, req.GetClusterID())
+	if err != nil {
+		logging.Error("get namespace client for cluster %s from client factory failed, err: %s",
+			req.GetClusterID(), err.Error())
+		return err
+	}
+	return action.AllocateNamespace(ctx, req, resp)
+}
+
+// RecycleNamespace implement for RecycleNamespace interface
+func (p *NamespaceHandler) RecycleNamespace(ctx context.Context,
+	req *proto.RecycleNamespaceRequest, resp *proto.RecycleNamespaceResponse) error {
+
+	authUser := tenant.GetAuthAndTenantInfoFromCtx(ctx)
+	ctx = tenant.WithTenantIdFromContext(ctx, authUser.ResourceTenantId)
+
+	action, err := na.NewNamespaceFactory(p.model).ActionForAllocate(ctx, req.GetClusterID())
+	if err != nil {
+		logging.Error("get namespace client for cluster %s from client factory failed, err: %s",
+			req.GetClusterID(), err.Error())
+		return err
+	}
+	return action.RecycleNamespace(ctx, req, resp)
 }
 
 // CreateNamespaceCallback implement for CreateNamespaceCallback interface
@@ -257,7 +295,8 @@ func (p *NamespaceHandler) ListNamespaces(ctx context.Context,
 	}
 	retData := sortNamespaces(resp.GetData())
 
-	if authUser.GetUsername() != "" {
+	// 集群视角（projectCode = '-'）
+	if authUser.GetUsername() != "" && req.GetProjectCode() != "-" {
 		p, err := p.model.GetProject(ctx, req.GetProjectCode())
 		if err != nil {
 			logging.Error("get project %s failed, err: %s", req.GetProjectCode(), err.Error())
